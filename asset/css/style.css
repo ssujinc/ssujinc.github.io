@@ -936,7 +936,7 @@ p.border:after {
   display: table-cell;
   vertical-align: middle;
   text-align: center;
-  font: 18px "NotoSansKR", sans-serif;
+  font: 1.1rem "NotoSansKR", sans-serif;
   opacity: 0;
   -webkit-transition: opacity 0.35s;
   transition: opacity 0.35s;
@@ -980,7 +980,7 @@ p.border:after {
 }
 
 #portfolio .list:hover img {
-  opacity: 0.4;
+  opacity: 0.2;
 }
 
 #portfolio .list:hover .cnt {
