@@ -1,98 +1,357 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head>
-    <?PHP
-        define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_02_hyggemall/pc/asset/inc/' ) ;           
-        require_once ( BASIC_INCLUDE . 'head.html' ) ;
-    ?>  
-  <title>Memeber Info</title>    
-</head>
-<body>
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'header.html' ) ;
-    ?>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="" />
+    <meta name="Author" content="최수진" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <link rel="stylesheet" type="text/css" href="asset/css/base.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/font.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/common.css" />
+    <script type="text/javascript" src="asset/js/jquery-2.2.3.min.js"></script>
+    <script type="text/javascript" src="asset/js/common.js"></script>
+    <script type="text/javascript" src="asset/js/layerPopup.js"></script>
 
-	<section class="path">
-	    <p class="path_home">홈</p>    
-	    <p class="no_path_box"><a href="">마이페이지</a></p>
-	    <div class="path_box">
-            <p class="path_location">
-                <a href="">내 정보 조회·수정</a>
-                <span class="select_arrow"></span>
-            </p>
-            <div class="path_location_box">
-                <ul>
-                    <li><a href="">국내도서</a></li>
-                    <li><a href="">해외도서</a></li>
-                    <li><a href="">웹소설</a></li>
-                    <li><a href="">펜시몰</a></li>
-                </ul>
-            </div>
-	    </div>
-	</section>
-	<section class="memberInfo_section01">
-        <div class="memberInfo_inner_section01">
-            <h2>내 정보 조회·수정</h2>
+    <!-- index -->
+    <link rel="stylesheet" type="text/css" href="asset/css/index.css" />
+    <script type="text/javascript" src="asset/js/index.js"></script>
+
+    <!-- join/join_completer -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/join.css" />
+
+    <!-- bestseller -->
+    <link rel="stylesheet" type="text/css" href="asset/css/bestseller.css" />
+
+    <!-- event -->
+    <link rel="stylesheet" type="text/css" href="asset/css/event.css" />
+
+    <!-- memverInfo -->
+    <link rel="stylesheet" type="text/css" href="asset/css/memberInfo.css" />
+
+    <!-- login -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/login.css" />
+    <!-- find -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/find.css" />
+
+    <!-- newbook -->
+    <link rel="stylesheet" type="text/css" href="asset/css/newbook.css" />
+
+    <!-- search -->
+    <link rel="stylesheet" type="text/css" href="asset/css/search.css" />
+
+    <!-- detail -->
+    <link rel="stylesheet" type="text/css" href="asset/css/detail.css" />
+    <script type="text/javascript" src="asset/js/detail.js"></script>
+
+    <!-- faq -->
+    <link rel="stylesheet" type="text/css" href="asset/css/faq.css" />
+    <!-- notice -->
+    <link rel="stylesheet" type="text/css" href="asset/css/notice.css" />
+
+    <!-- cart -->
+    <link rel="stylesheet" type="text/css" href="asset/css/cart.css" />
+
+    <!-- order -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order.css" />
+    <!-- order_complete -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="asset/css/order_complete.css"
+    />
+    <!-- order_list -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order_list.css" />
+
+    <title>Memeber Info</title>
+  </head>
+  <body>
+    <header>
+      <div class="top_menu">
+        <div class="inner_topmenu">
+          <ul class="top_category">
+            <li class="category_on">북스토어</li>
+            <!--                    <li><a href="">북스토어</a></li>-->
+            <li>
+              <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+            </li>
+          </ul>
+          <div class="top_right">
+            <button class="join_btn" onclick="location.href='join.html'">
+              회원가입
+            </button>
+            <!--                <button class="bookmark" onclick="bookmark()">즐겨찾기 추가</button>-->
+            <a
+              href="https://www.instagram.com/explore/tags/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_instagram.png" alt="휘게 인스타그램" />
+            </a>
+            <a
+              href="https://www.facebook.com/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0-1950093218647609/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_facebook.png" alt="휘게 페이스북" />
+            </a>
+            <a href="https://pf.kakao.com/_xfdxgxkxl" target="_blank">
+              <img src="asset/img/sns_kakaoplus.png" alt="휘게 카카오플러스" />
+            </a>
+          </div>
         </div>
-	</section>
+      </div>
+      <div class="inner_header">
+        <div class="header">
+          <h1>
+            <a href="index.html">
+              <img src="asset/img/hygge_top.png" alt="휘게 북스토어" />
+            </a>
+          </h1>
+          <div class="search_box">
+            <div class="select_box">
+              <span class="search_item">통합검색</span>
+              <ul>
+                <li>통합검색</li>
+                <li>국내도서</li>
+                <li>해외도서</li>
+                <li>웹소설</li>
+                <li>팬시몰</li>
+              </ul>
+            </div>
+            <span class="vertical_line"></span>
+            <input
+              type="text"
+              class="search_text"
+              placeholder="검색어를 입력해주세요."
+            />
+            <input
+              type="button"
+              class="search_btn"
+              onclick="location.href='search.html'"
+            />
+          </div>
+          <div class="personal">
+            <button
+              class="login_btn personal_btn"
+              onclick="location.href='login.html'"
+            >
+              <span class="yellow-bg login_state">OFF</span>
+            </button>
+            <button
+              class="basket_btn personal_btn"
+              onclick="location.href='cart.html'"
+            >
+              <span class="yellow-bg basket_state">0</span>
+            </button>
+            <button
+              class="package_btn personal_btn"
+              onclick="location.href='order_list.html'"
+            >
+              <span class="yellow-bg package_state">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="gnb">
+        <div class="gnb_inner">
+          <div class="allcategory_box">
+            <button class="allcategory">
+              전체카테고리
+              <!--
+                    <img  name="img/fullMenu_close.png"  src="asset/img/fullMenu.png" alt="전체카테고리">
+                    <span>전체카테고리</span>
+                    -->
+            </button>
+            <ul class="allcategory_depth1">
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">국내도서</a>
+                <div class="allcategory_depth2" style="width: 544px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">가정/육아</a></li>
+                    <li><a href="">건강</a></li>
+                    <li><a href="">여행</a></li>
+                    <li><a href="">요리</a></li>
+                    <li><a href="">취미/실용/스포츠</a></li>
+                    <li><a href="">잡지</a></li>
+                    <li><a href="">만화</a></li>
+                    <li><a href="">한국소개도서</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">해외도서</a>
+                <div class="allcategory_depth2" style="width: 364px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">웹소설</a>
+                <div class="allcategory_depth2" style="width: 184px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+              </li>
+            </ul>
+          </div>
+          <ul class="gnb_ul">
+            <li><a href="newbook.html">새로 나온 책</a></li>
+            <li><a href="bestseller.html">베스트셀러</a></li>
+            <li><a href="javascript:void()">국내도서</a></li>
+            <li><a href="javascript:void()">해외도서</a></li>
+            <li><a href="javascript:void()">웹소설</a></li>
+          </ul>
+          <a href="event.html" class="event_gnb red-color">이벤트</a>
+        </div>
+      </nav>
+    </header>
+    <section class="path">
+      <p class="path_home">홈</p>
+      <p class="no_path_box"><a href="">마이페이지</a></p>
+      <div class="path_box">
+        <p class="path_location">
+          <a href="">내 정보 조회·수정</a>
+          <span class="select_arrow"></span>
+        </p>
+        <div class="path_location_box">
+          <ul>
+            <li><a href="">국내도서</a></li>
+            <li><a href="">해외도서</a></li>
+            <li><a href="">웹소설</a></li>
+            <li><a href="">펜시몰</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="memberInfo_section01">
+      <div class="memberInfo_inner_section01">
+        <h2>내 정보 조회·수정</h2>
+      </div>
+    </section>
 
     <section class="memberInfo_section02">
-        <h3 class="memberInfo_h3">필수 입력 정보</h3>
-        <div class="memberInfo_inner_section">
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">아이디</p>
-                <div class="memeberbox_right_box">
-                    <p class="memberbox_txt">hygge</p>
-                </div>
-            </div>
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">비밀번호</p>
-                <div class="memeberbox_right_box">
-                    <input type="text" class="password_input"/>
-                    <button type="button" class="password_change_btn">비밀번호 변경</button>
-                </div>
-            </div>
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">이름</p>
-                <div class="memeberbox_right_box">
-                    <p class="memberbox_txt">김휘게</p>
-                    <div class="gender_btn_box">
-                        <button class="gender_btn gender_man gender_on">남</button>
-                        <button class="gender_btn gender_woman">여</button>
-                    </div>
-                </div>
-            </div>
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">전화번호</p>
-                <div class="memeberbox_right_box">
-                    <input type="text" class="phone_number_input" value="01012345678"/>
-                </div>
-            </div>
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">이메일</p>
-                <div class="memeberbox_right_box">
-                    <input type="text" class="email_input" value="hygge@hygge.com"/>
-                </div>
-            </div>
+      <h3 class="memberInfo_h3">필수 입력 정보</h3>
+      <div class="memberInfo_inner_section">
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">아이디</p>
+          <div class="memeberbox_right_box">
+            <p class="memberbox_txt">hygge</p>
+          </div>
         </div>
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">비밀번호</p>
+          <div class="memeberbox_right_box">
+            <input type="text" class="password_input" />
+            <button type="button" class="password_change_btn">
+              비밀번호 변경
+            </button>
+          </div>
+        </div>
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">이름</p>
+          <div class="memeberbox_right_box">
+            <p class="memberbox_txt">김휘게</p>
+            <div class="gender_btn_box">
+              <button class="gender_btn gender_man gender_on">남</button>
+              <button class="gender_btn gender_woman">여</button>
+            </div>
+          </div>
+        </div>
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">전화번호</p>
+          <div class="memeberbox_right_box">
+            <input type="text" class="phone_number_input" value="01012345678" />
+          </div>
+        </div>
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">이메일</p>
+          <div class="memeberbox_right_box">
+            <input type="text" class="email_input" value="hygge@hygge.com" />
+          </div>
+        </div>
+      </div>
     </section>
-    
+
     <section class="memberInfo_section03">
-        <h3 class="memberInfo_h3">선택입력 정보</h3>
-        <div class="memberInfo_inner_section">
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">생년월일</p>
-                <div class="memeberbox_right_box birthday_box">
-                    <select name="" id="" class="birth_year_select">
-                        <option value="">년</option>
-                    </select>
-                    <select name="" id="" class="birth_month_select">
-                        <option value="">월</option>
-                    </select>
-                    <select name="" id="" class="birth_day_select">
-                        <option value="">일</option>
-                    </select>
-                    <!--<select id="yeardropdown">
+      <h3 class="memberInfo_h3">선택입력 정보</h3>
+      <div class="memberInfo_inner_section">
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">생년월일</p>
+          <div class="memeberbox_right_box birthday_box">
+            <select name="" id="" class="birth_year_select">
+              <option value="">년</option>
+            </select>
+            <select name="" id="" class="birth_month_select">
+              <option value="">월</option>
+            </select>
+            <select name="" id="" class="birth_day_select">
+              <option value="">일</option>
+            </select>
+            <!--<select id="yeardropdown">
                     </select> 
                     <select id="monthdropdown">
                     </select> 
@@ -119,258 +378,354 @@
                         <option value="">11월</option>
                         <option value="">12월</option>
                     </select>  -->
-                </div>
-            </div>
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">우편번호</p>
-                <div class="memeberbox_right_box">
-                    <input type="text" class="postcode_input" />
-                    <button type="button" class="postcode_btn">우편번호</button>
-                </div> 
-            </div>
-            <div class="memeberInfo_inbox">
-                <p class="memberbox_left">주소</p>
-                <div class="memeberbox_right_box address_box">
-                    <input type="text" class="first_address_input" />
-                    <input type="text" class="second_address_input" />
-                </div>
-            </div>
-            <div class="memeberInfo_inbox interest_field_inbox">
-                <p class="memberbox_left">관심분야</p>
-                <div class="memeberbox_right_box">
-                    <div class="interest_field_box">
-                        <label class="interest_field marginl0">소설
-                            <input type="checkbox" checked>
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">장르소설
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">시/에세이/기행
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">인문/교양/철학
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">역사/신화/문화
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">종교
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">사회/정치/법률
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">경제/경영
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">자기계발
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                    </div>
-                    <div class="interest_field_box">
-                        <label class="interest_field marginl0">외국어/사전
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">가정/생활/요리
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">건강/의학/미용
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">청소년교양
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">예술/대중문화
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">여행/취미/레저
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">잡지
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">만화
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">컴퓨터/IT
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                    </div>
-                    <div class="interest_field_box">
-                        <label class="interest_field marginl0">자연과학/공학
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">대학교재
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">서양서
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">일본서
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>
-                        <label class="interest_field">중/고등참고서
-                            <input type="checkbox">
-                            <span class="interest_field_checkmark"></span>
-                        </label>                        
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">우편번호</p>
+          <div class="memeberbox_right_box">
+            <input type="text" class="postcode_input" />
+            <button type="button" class="postcode_btn">우편번호</button>
+          </div>
+        </div>
+        <div class="memeberInfo_inbox">
+          <p class="memberbox_left">주소</p>
+          <div class="memeberbox_right_box address_box">
+            <input type="text" class="first_address_input" />
+            <input type="text" class="second_address_input" />
+          </div>
+        </div>
+        <div class="memeberInfo_inbox interest_field_inbox">
+          <p class="memberbox_left">관심분야</p>
+          <div class="memeberbox_right_box">
+            <div class="interest_field_box">
+              <label class="interest_field marginl0">
+                소설
+                <input type="checkbox" checked />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                장르소설
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                시/에세이/기행
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                인문/교양/철학
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                역사/신화/문화
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                종교
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                사회/정치/법률
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                경제/경영
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                자기계발
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+            </div>
+            <div class="interest_field_box">
+              <label class="interest_field marginl0">
+                외국어/사전
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                가정/생활/요리
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                건강/의학/미용
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                청소년교양
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                예술/대중문화
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                여행/취미/레저
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                잡지
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                만화
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                컴퓨터/IT
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+            </div>
+            <div class="interest_field_box">
+              <label class="interest_field marginl0">
+                자연과학/공학
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                대학교재
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                서양서
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                일본서
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+              <label class="interest_field">
+                중/고등참고서
+                <input type="checkbox" />
+                <span class="interest_field_checkmark"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    
+
     <section class="memberInfo_section04">
-        <h3 class="memberInfo_h3">본인인증</h3>
-        <div class="memberInfo_inner_section">
-            <p class="identity_txt">정보 수정시 본인 인증이 반드시 필요합니다.</p>
-            <div class="get_confirm_number_box">
-                <input type="text" placeholder="휴대폰 번호 또는 이메일" />
-                <button type="button" class="get_confirm_btn">인증번호 받기</button>
-            </div>
-            <div class="confirm_number_box">
-                <input type="text" />
-                <button type="button" class="certify_confirm_btn">인증하기</button>
-                <p class="check_certify_confirm">인증되었습니다.</p>
-            </div>
-        
+      <h3 class="memberInfo_h3">본인인증</h3>
+      <div class="memberInfo_inner_section">
+        <p class="identity_txt">정보 수정시 본인 인증이 반드시 필요합니다.</p>
+        <div class="get_confirm_number_box">
+          <input type="text" placeholder="휴대폰 번호 또는 이메일" />
+          <button type="button" class="get_confirm_btn">인증번호 받기</button>
         </div>
+        <div class="confirm_number_box">
+          <input type="text" />
+          <button type="button" class="certify_confirm_btn">인증하기</button>
+          <p class="check_certify_confirm">인증되었습니다.</p>
+        </div>
+      </div>
     </section>
-	
-	<section class="memberInfo_section05">
-	    <button type="button" class="save_info">저장하기</button>
-	    <div class="leave_hygge_box">
-            <p>휘게북스의 회원탈퇴를 원하시면</p>
-            <button type="button" class="leave_hygge_btn">회원탈퇴 신청</button>
-	    </div>
+
+    <section class="memberInfo_section05">
+      <button type="button" class="save_info">저장하기</button>
+      <div class="leave_hygge_box">
+        <p>휘게북스의 회원탈퇴를 원하시면</p>
+        <button type="button" class="leave_hygge_btn">회원탈퇴 신청</button>
+      </div>
     </section>
-	
-	<div class="memberInfo_layer">
-        <div class="mask"></div>
-        <div class="memberInfo_password_change_layer">
-            <div class="mi_layer_inner">
-                <div class="mi_header">
-                    <h3>비밀번호 변경</h3>
-                    <p>8자~20자 이내로 영문자, 숫자, 특수문자 중 2가지 이상 조합해주세요.</p>
-                </div>
-                <div class="mi_section">
-                    <table>
-                        <colgroup>
-                            <col style="width:124px;">
-                            <col style="width:212px;">
-                        </colgroup>
-                        <tr>
-                            <td>기존 비밀번호</td>
-                            <td>
-                                <input type="text">
-                            </td>
-                        </tr>
-                        <tr height="12"></tr>
-                        <tr>
-                            <td>변경할 비밀번호</td>
-                            <td>
-                                <input type="text">
-                            </td>
-                        </tr>
-                        <tr height="12"></tr>
-                        <tr>
-                            <td>비밀번호 확인</td>
-                            <td>
-                                <input type="text">
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="mi_btn_box">
-                    <div class="mi_btn_box_inner">
-                        <button type="button" class="password_change_cancel_btn">취소</button>
-                        <button type="button" class="password_change_layer_close layer_close_btn">완료</button>  
-                    </div>
-                </div>
+
+    <div class="memberInfo_layer">
+      <div class="mask"></div>
+      <div class="memberInfo_password_change_layer">
+        <div class="mi_layer_inner">
+          <div class="mi_header">
+            <h3>비밀번호 변경</h3>
+            <p>
+              8자~20자 이내로 영문자, 숫자, 특수문자 중 2가지 이상 조합해주세요.
+            </p>
+          </div>
+          <div class="mi_section">
+            <table>
+              <colgroup>
+                <col style="width: 124px" />
+                <col style="width: 212px" />
+              </colgroup>
+              <tr>
+                <td>기존 비밀번호</td>
+                <td>
+                  <input type="text" />
+                </td>
+              </tr>
+              <tr height="12"></tr>
+              <tr>
+                <td>변경할 비밀번호</td>
+                <td>
+                  <input type="text" />
+                </td>
+              </tr>
+              <tr height="12"></tr>
+              <tr>
+                <td>비밀번호 확인</td>
+                <td>
+                  <input type="text" />
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div class="mi_btn_box">
+            <div class="mi_btn_box_inner">
+              <button type="button" class="password_change_cancel_btn">
+                취소
+              </button>
+              <button
+                type="button"
+                class="password_change_layer_close layer_close_btn"
+              >
+                완료
+              </button>
             </div>
-        </div>  
-        
-        <div class="memberInfo_leave_hygge_layer">
-            <div class="mi_layer_inner">
-                <div class="mi_header">
-                    <h3>회원탈퇴</h3>
-                    <p>이용해주셔서 감사합니다. 더욱 발전하는 휘게북스가 되겠습니다.</p>
-                </div>
-                <div class="mi_section">
-                    <div class="mi_section_in own_cash_box">
-                        <p>회원탈퇴시 보유하신 포인트 및 캐시가 소멸되며,<br>재가입시 복구가 불가합니다.</p>
-                        <table>
-                            <colgroup>
-                                <col style="width:124px;">
-                                <col style="width:212px;">
-                            </colgroup>
-                            <tr>
-                                <td>보유 포인트</td>
-                                <td><span>5,000</span> P</td>
-                            </tr>
-                            <tr height="12"></tr>
-                            <tr>
-                                <td>보유 캐시</td>
-                                <td><span>20,000</span> 캐시</td>
-                            </tr>
-                        </table>
-                    </div>
-                    <div class="mi_section_in">
-                        <p>회원님의 정보 보호를 위하여 비밀번호를 재확인 합니다.</p>
-                        <table>
-                            <colgroup>
-                                <col style="width:124px;">
-                                <col style="width:212px;">
-                            </colgroup>
-                            <tr>
-                                <td>아이디</td>
-                                <td>
-                                    <input type="text">
-                                </td>
-                            </tr>
-                            <tr height="12"></tr>
-                            <tr>
-                                <td>비밀번호</td>
-                                <td>
-                                    <input type="text">
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-                <div class="mi_btn_box">
-                    <div class="mi_btn_box_inner">
-                        <button type="button" class="leave_hygge_cancel_btn">취소</button>
-                        <button type="button" class="leave_hygge_layer_close layer_close_btn">확인</button>  
-                    </div>
-                </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memberInfo_leave_hygge_layer">
+        <div class="mi_layer_inner">
+          <div class="mi_header">
+            <h3>회원탈퇴</h3>
+            <p>이용해주셔서 감사합니다. 더욱 발전하는 휘게북스가 되겠습니다.</p>
+          </div>
+          <div class="mi_section">
+            <div class="mi_section_in own_cash_box">
+              <p>
+                회원탈퇴시 보유하신 포인트 및 캐시가 소멸되며,
+                <br />
+                재가입시 복구가 불가합니다.
+              </p>
+              <table>
+                <colgroup>
+                  <col style="width: 124px" />
+                  <col style="width: 212px" />
+                </colgroup>
+                <tr>
+                  <td>보유 포인트</td>
+                  <td>
+                    <span>5,000</span>
+                    P
+                  </td>
+                </tr>
+                <tr height="12"></tr>
+                <tr>
+                  <td>보유 캐시</td>
+                  <td>
+                    <span>20,000</span>
+                    캐시
+                  </td>
+                </tr>
+              </table>
             </div>
-        </div>  
-    </div>	
-			
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-    ?>
-</body>
+            <div class="mi_section_in">
+              <p>회원님의 정보 보호를 위하여 비밀번호를 재확인 합니다.</p>
+              <table>
+                <colgroup>
+                  <col style="width: 124px" />
+                  <col style="width: 212px" />
+                </colgroup>
+                <tr>
+                  <td>아이디</td>
+                  <td>
+                    <input type="text" />
+                  </td>
+                </tr>
+                <tr height="12"></tr>
+                <tr>
+                  <td>비밀번호</td>
+                  <td>
+                    <input type="text" />
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="mi_btn_box">
+            <div class="mi_btn_box_inner">
+              <button type="button" class="leave_hygge_cancel_btn">취소</button>
+              <button
+                type="button"
+                class="leave_hygge_layer_close layer_close_btn"
+              >
+                확인
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer_terms">
+        <div class="footer_terms_box">
+          <ul class="terms_box">
+            <li><a href="javascript:void()">이용약관</a></li>
+            <li><a href="javascript:void()">개인정보취급방침</a></li>
+            <li><a href="javascript:void()">이메일무단수집거부</a></li>
+          </ul>
+          <button class="top_btn">TOP</button>
+        </div>
+      </div>
+      <div class="inner_footer">
+        <img class="footer_logo" src="asset/img/hygge_bottom.png" alt="휘게" />
+        <div class="footer">
+          <ul>
+            <li class="nbg_bold">휘게문고</li>
+            <li>대표 김호준</li>
+          </ul>
+          <ul>
+            <li>충청북도 청주시 상당구 상당로 66 나보나스퀘어 3층</li>
+            <li>전화번호 043-259-2600</li>
+            <li>
+              <a href="mailto:khi1032@gmail.com">이메일 khi1032@gmail.com</a>
+            </li>
+          </ul>
+          <ul>
+            <li>사업자 등록번호 789-81-00247</li>
+            <li>통신판매업 신고번호 제2018-충북청주-1111호</li>
+            <li>
+              <a
+                class="business_information"
+                href="http://www.ftc.go.kr/info/bizinfo/communicationList.jsp"
+              >
+                사업자 정보확인 &#11208;
+              </a>
+            </li>
+          </ul>
+          <p>개인정보 관리 책임자 홍길동</p>
+          <p class="copyright">&copy;HYGGE books All right Reserved.</p>
+        </div>
+        <div class="familysite">
+          <span class="family_item">FAMILY SITE</span>
+          <ul>
+            <li>FAMILY SITE</li>
+            <li>
+              <a href="http://www.navona.co.kr/" target="_blank">
+                나보나 스퀘어
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

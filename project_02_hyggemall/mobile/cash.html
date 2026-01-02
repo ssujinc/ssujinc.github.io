@@ -1,323 +1,754 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head>
-	<?PHP
-		define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_02_hyggemall/mobile/asset/inc/' ) ;           
-		require_once ( BASIC_INCLUDE . 'head.html' ) ;
-	?>  
-	<link rel="stylesheet" type="text/css" href="asset/css/cash.css">
-	<script type="text/javascript" src="asset/js/cash.js"></script>
-	<script>
-		$(document).bind("mobileinit", function(){
-			$.mobile.ajaxLinksEnabled = false;
-			$.mobile.ajaxFormsEnabled = false;
-			$.mobile.ajaxEnabled = false;
-		});
-	</script>
-	<title>cash</title>    
- </head>
- <body id="cash" data-role="page">
-	<div id="wrap">
-		<?PHP
-			require_once ( BASIC_INCLUDE . 'header.html' ) ;
-		?>       
-	   
-		<div class="content">
-			<ul class="tab tab_cash">
-				<li class="tab_btn" onclick="tabover('cash', 0)"><a href="javascript:void()">휘게북스 캐시충전</a></li>
-				<li class="tab_btn" onclick="tabover('cash', 1)"><a href="javascript:void()">충전/사용내역</a></li>
-	        </ul>	
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="" />
+    <meta name="Author" content="" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densitydpi=medium-dpi"
+    />
+    <!-- Chrome, Firefox OS and Opera -->
+    <meta name="theme-color" content="#d94452" />
+    <!-- Windows Phone -->
+    <meta name="msapplication-navbutton-color" content="#d94452" />
+    <!-- iOS Safari -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#d94452" />
+    <link rel="stylesheet" type="text/css" href="asset/css/base.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="asset/css/jquery.mobile-1.4.5.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="asset/css/swiper.min.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/common.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/font.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/index.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/cash.css" />
 
-			<div class="inner_content">
-				<div id="charging" class="cash_tabcontent tabcnt_cash0">
-					<section class="charging_section01">
-						<p>충전금액을 선택해주세요.</p>
+    <script type="text/javascript" src="asset/js/jquery-2.2.3.min.js"></script>
+    <script
+      type="text/javascript"
+      src="asset/js/jquery.mobile-1.4.5.min.js"
+    ></script>
+    <script type="text/javascript" src="asset/js/swiper.min.js"></script>
+    <script type="text/javascript" src="asset/js/common.js"></script>
+    <script type="text/javascript" src="asset/js/m_index.js"></script>
+    <script type="text/javascript" src="asset/js/cash.js"></script>
+    <script>
+      $(document).bind("mobileinit", function () {
+        $.mobile.ajaxLinksEnabled = false;
+        $.mobile.ajaxFormsEnabled = false;
+        $.mobile.ajaxEnabled = false;
+      });
+    </script>
+    <title>cash</title>
+  </head>
+  <body id="cash" data-role="page">
+    <div id="wrap">
+      <header data-role="header">
+        <div class="header_click">
+          <a href="#menuPanel" data-iconpos="notext" class="menu_icon">menu</a>
+          <a href="index.html" class="hygge_logo" data-ajax="false">
+            HYGGE BOOKS
+          </a>
+        </div>
+        <div class="header_search">
+          <div class="search_box">
+            <input data-type="search" type="text" />
+            <input type="button" onclick="locaion.href='search.html'" />
+          </div>
+        </div>
+        <!-- <a class="ui-btn ui-corner-all ui-btn-inline ui-mini footer-button-left ui-btn-icon-left ui-icon-carat-l" href="javascript:history.back()">back</a> -->
+      </header>
 
-						<div class="cash_table_box">
-							<div class="table_th">
-								<ul>
-									<li>충전금액</li>
-									<li>보너스 충전금액</li>
-									<li>총 충전캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr_on cash_table">
-								<ul>									
-									<li>5,000 원</li>
-									<li>10% (+ 500캐시)</li>
-									<li>+ 5,500 캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr cash_table">
-								<ul>
-									<li>10,000 원</li>
-									<li>10% (+ 1,000캐시)</li>
-									<li>+ 11,500 캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr cash_table">
-								<ul>
-									<li>30,000 원</li>
-									<li>15% (+ 4,500캐시)</li>
-									<li>+ 34,500 캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr cash_table">
-								<ul>
-									<li>50,000 원</li>
-									<li>15% (+ 7,500캐시)</li>
-									<li>+ 57,500 캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr cash_table">
-								<ul>
-									<li>70,000 원</li>
-									<li>15% (+ 10,500캐시)</li>
-									<li>+ 80,500 캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr cash_table">
-								<ul>
-									<li>100,000 원</li>
-									<li>20% (+ 20,500캐시)</li>
-									<li>+ 120,500 캐시</li>
-								</ul>
-							</div>
-							<div class="table_tr cash_table">
-								<ul>
-									<li>
-										<div class="direct_write_input_box">
-											<input type="text" placeholder="직접입력" class="direct_write_input">
-										</div>
-										<span class="direct_write_input_box_span">&nbsp;원</span>
-									</li>
-									<li>0%</li>
-									<li>+ 0 캐시</li>
-								</ul>
-							</div>
-						</div>
-						
-						<div class="cash_bottom_box">
-							<div class="cash_bottom_first">
-								<div class="displaytable">
-									<div class="displaytablecell">
-										<h4>나의 현재 보유<br>휘게북스 캐시</h4>	
-										<h2><span>25,000</span> 캐시</h2>
-									</div>
-								</div>	
-							</div>
-							<div class="cash_bottom_second">
-								<div>
-									<p class="cbs_left_txt">충전결제금액</p>
-									<p class="cbs_right_txt"><span>50,000</span> 원</p>
-								</div>
-								<div>
-									<p class="cbs_left_txt">보너스 충전금액</p>
-									<p class="cbs_right_txt">(+) <span>7,500</span> 캐시</p>
-								</div>
-								<div>
-									<p class="cbs_left_txt">최종 보유 캐시</p>
-									<p class="cbs_right_txt"><span>57,500</span> 캐시</p>
-								</div>
-							</div>
-						</div>
-					</section>
+      <nav class="swiper-container">
+        <ul class="inner_nav swiper-wrapper">
+          <li class="swiper-slide">
+            <a href="newbook.html" data-ajax="false">새로 나온 책</a>
+          </li>
+          <li class="swiper-slide">
+            <a href="bestseller.html" data-ajax="false">베스트셀러</a>
+          </li>
+          <li class="swiper-slide">
+            <a href="javascript:void()" data-ajax="false">국내도서</a>
+          </li>
+          <li class="swiper-slide">
+            <a href="javascript:void()" data-ajax="false">해외도서</a>
+          </li>
+          <li class="swiper-slide">
+            <a href="javascript:void()" data-ajax="false">웹소설</a>
+          </li>
+          <li class="swiper-slide">
+            <a href="event.html" data-ajax="false">이벤트</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="content">
+        <ul class="tab tab_cash">
+          <li class="tab_btn" onclick="tabover('cash', 0)">
+            <a href="javascript:void()">휘게북스 캐시충전</a>
+          </li>
+          <li class="tab_btn" onclick="tabover('cash', 1)">
+            <a href="javascript:void()">충전/사용내역</a>
+          </li>
+        </ul>
 
-					<section class="charging_section02">
-						<h3>결제정보</h3>
-						<div class="charging_inner_section02">
+        <div class="inner_content">
+          <div id="charging" class="cash_tabcontent tabcnt_cash0">
+            <section class="charging_section01">
+              <p>충전금액을 선택해주세요.</p>
 
-							<div class="charging_section02_box order_pay_method">
-								<p class="charing_left_txt">결제수단</p>
-								<div class="charing_right_box_cnt">
-									<button type="button" class="credit_card pay_method_on pay_method_btn" value="credit_card">신용카드</button>
-									<button type="button" class="cell_phone pay_method_btn" value="cell_phone">휴대폰</button>
-								</div>
-							</div>
-							
-							<div class="charging_section02_box pay_creditcard">
-								<p class="charing_left_txt">카드선택</p>
-								<div class="charing_right_box_cnt">
-									<select class="bank_kind_select">
-										<option value="">결제하실 카드를 선택해주세요</option>
-										<option value="">국민은행</option>
-										<option value="">농협은행</option>
-										<option value="">신한은행</option>
-									</select>
-								</div>
-							</div>
+              <div class="cash_table_box">
+                <div class="table_th">
+                  <ul>
+                    <li>충전금액</li>
+                    <li>보너스 충전금액</li>
+                    <li>총 충전캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr_on cash_table">
+                  <ul>
+                    <li>5,000 원</li>
+                    <li>10% (+ 500캐시)</li>
+                    <li>+ 5,500 캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr cash_table">
+                  <ul>
+                    <li>10,000 원</li>
+                    <li>10% (+ 1,000캐시)</li>
+                    <li>+ 11,500 캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr cash_table">
+                  <ul>
+                    <li>30,000 원</li>
+                    <li>15% (+ 4,500캐시)</li>
+                    <li>+ 34,500 캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr cash_table">
+                  <ul>
+                    <li>50,000 원</li>
+                    <li>15% (+ 7,500캐시)</li>
+                    <li>+ 57,500 캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr cash_table">
+                  <ul>
+                    <li>70,000 원</li>
+                    <li>15% (+ 10,500캐시)</li>
+                    <li>+ 80,500 캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr cash_table">
+                  <ul>
+                    <li>100,000 원</li>
+                    <li>20% (+ 20,500캐시)</li>
+                    <li>+ 120,500 캐시</li>
+                  </ul>
+                </div>
+                <div class="table_tr cash_table">
+                  <ul>
+                    <li>
+                      <div class="direct_write_input_box">
+                        <input
+                          type="text"
+                          placeholder="직접입력"
+                          class="direct_write_input"
+                        />
+                      </div>
+                      <span class="direct_write_input_box_span">&nbsp;원</span>
+                    </li>
+                    <li>0%</li>
+                    <li>+ 0 캐시</li>
+                  </ul>
+                </div>
+              </div>
 
-							<div class="charging_section02_box pay_creditcard">
-								<p class="charing_left_txt">카드구분</p>
-								<div class="charing_right_box_cnt">
-									<label class="card_divide_radio">
-										<input type="radio" checked="checked" name="card_divide_radio" class="personal_card" >
-										<span class="card_checkmark"></span>
-										개인카드
-									</label>
-									<label class="card_divide_radio">
-										<input type="radio" name="card_divide_radio" class="corporate_card" >
-										<span class="card_checkmark"></span>
-										법인카드
-									</label>
-								</div>
-							</div>
+              <div class="cash_bottom_box">
+                <div class="cash_bottom_first">
+                  <div class="displaytable">
+                    <div class="displaytablecell">
+                      <h4>
+                        나의 현재 보유
+                        <br />
+                        휘게북스 캐시
+                      </h4>
+                      <h2>
+                        <span>25,000</span>
+                        캐시
+                      </h2>
+                    </div>
+                  </div>
+                </div>
+                <div class="cash_bottom_second">
+                  <div>
+                    <p class="cbs_left_txt">충전결제금액</p>
+                    <p class="cbs_right_txt">
+                      <span>50,000</span>
+                      원
+                    </p>
+                  </div>
+                  <div>
+                    <p class="cbs_left_txt">보너스 충전금액</p>
+                    <p class="cbs_right_txt">
+                      (+)
+                      <span>7,500</span>
+                      캐시
+                    </p>
+                  </div>
+                  <div>
+                    <p class="cbs_left_txt">최종 보유 캐시</p>
+                    <p class="cbs_right_txt">
+                      <span>57,500</span>
+                      캐시
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
 
-							<div class="charging_section02_box pay_cellphone">
-								<p class="charing_left_txt">휴대폰번호</p>
-								<div class="charing_right_box_cnt">
-									<select class="number_kind_select">
-										<option value="">010</option>
-										<option value="">011</option>
-										<option value="">017</option>
-										<option value="">016</option>
-									</select>
-									<span>-</span>
-									<input type="text" maxlength="4" />
-									<span>-</span>
-									<input type="text" maxlength="4" />
-								</div>
-							</div>
+            <section class="charging_section02">
+              <h3>결제정보</h3>
+              <div class="charging_inner_section02">
+                <div class="charging_section02_box order_pay_method">
+                  <p class="charing_left_txt">결제수단</p>
+                  <div class="charing_right_box_cnt">
+                    <button
+                      type="button"
+                      class="credit_card pay_method_on pay_method_btn"
+                      value="credit_card"
+                    >
+                      신용카드
+                    </button>
+                    <button
+                      type="button"
+                      class="cell_phone pay_method_btn"
+                      value="cell_phone"
+                    >
+                      휴대폰
+                    </button>
+                  </div>
+                </div>
 
-						</div>
-						
-						<div class="agree_payment_box">
-							<label for="agree_payment">위의내용을 확인하였으며 결제에 동의합니다.
-								<input type="checkbox" id="agree_payment"> 
-							</label>
-						</div>
-					</section>
-					
-					<div class="cash_pay_btn_box">
-						<input type="button" value="휘게북스 캐시 충전" class="cash_pay_btn">
-					</div> 
-				</div>
+                <div class="charging_section02_box pay_creditcard">
+                  <p class="charing_left_txt">카드선택</p>
+                  <div class="charing_right_box_cnt">
+                    <select class="bank_kind_select">
+                      <option value="">결제하실 카드를 선택해주세요</option>
+                      <option value="">국민은행</option>
+                      <option value="">농협은행</option>
+                      <option value="">신한은행</option>
+                    </select>
+                  </div>
+                </div>
 
-				<div id="cashHistory" class="cash_tabcontent tabcnt_cash1">
-					<section class="cashH_section01">
-						<p class="available_cash"><b>사용가능 휘게북스 캐시</b><span>20,000</span> 캐시</p>	
-					</section>
+                <div class="charging_section02_box pay_creditcard">
+                  <p class="charing_left_txt">카드구분</p>
+                  <div class="charing_right_box_cnt">
+                    <label class="card_divide_radio">
+                      <input
+                        type="radio"
+                        checked="checked"
+                        name="card_divide_radio"
+                        class="personal_card"
+                      />
+                      <span class="card_checkmark"></span>
+                      개인카드
+                    </label>
+                    <label class="card_divide_radio">
+                      <input
+                        type="radio"
+                        name="card_divide_radio"
+                        class="corporate_card"
+                      />
+                      <span class="card_checkmark"></span>
+                      법인카드
+                    </label>
+                  </div>
+                </div>
 
-					<section class="cashH_section02">
-						<div class="check_period_box">
-							<p class="cashH_check_txt">조회기간</p>
-							<div class="check_period_input_box">
-								<div class="first_select_year_box">
-									<select class="first_select_year">
-										<option value="">2017년</option>
-										<option value="">2016년</option>
-										<option value="">2015년</option>
-									</select>
-								</div>
-								<div class="first_select_month_box">
-									<select class="first_select_month">
-										<option value="">12월</option>
-										<option value="">1월</option>
-										<option value="">2월</option>
-										<option value="">3월</option>
-										<option value="">3월</option>
-									</select>
-								</div>
-								<span class="bar">&#9472;</span>
-								<div class="second_select_year_box">
-									<select class="second_select_year">
-										<option value="">2017년</option>
-										<option value="">2016년</option>
-										<option value="">2015년</option>
-									</select>
-								</div>
-								<div class="second_select_month_box">
-									<select class="second_select_month">
-										<option value="">12월</option>
-										<option value="">1월</option>
-										<option value="">2월</option>
-										<option value="">3월</option>
-										<option value="">3월</option>
-									</select>
-								</div>
-							</div>
-						</div>
+                <div class="charging_section02_box pay_cellphone">
+                  <p class="charing_left_txt">휴대폰번호</p>
+                  <div class="charing_right_box_cnt">
+                    <select class="number_kind_select">
+                      <option value="">010</option>
+                      <option value="">011</option>
+                      <option value="">017</option>
+                      <option value="">016</option>
+                    </select>
+                    <span>-</span>
+                    <input type="text" maxlength="4" />
+                    <span>-</span>
+                    <input type="text" maxlength="4" />
+                  </div>
+                </div>
+              </div>
 
-						<div class="check_period_box">
-							<p class="cashH_check_txt">충전/사용 구분</p>
-							<div class="check_period_radio_box">
-								<label class="charge_usage_radio">
-									<input type="radio" checked="checked" name="charge_usage_radio" class="charge_reserve" value="chargeReserve">
-									<span class="cash_charge_usage_checkmark"></span>
-									충전/적립
-								</label>
-								<label class="charge_usage_radio">
-									<input type="radio" name="charge_usage_radio" class="usage_extinction" value="usageExtinction" >
-									<span class="cash_charge_usage_checkmark"></span>
-									사용/소멸
-								</label>
-							</div>
-						</div>
+              <div class="agree_payment_box">
+                <label for="agree_payment">
+                  위의내용을 확인하였으며 결제에 동의합니다.
+                  <input type="checkbox" id="agree_payment" />
+                </label>
+              </div>
+            </section>
 
-					</section>
+            <div class="cash_pay_btn_box">
+              <input
+                type="button"
+                value="휘게북스 캐시 충전"
+                class="cash_pay_btn"
+              />
+            </div>
+          </div>
 
-					
-					<button type="button" class="cash_state_check_btn">조회하기</button>
+          <div id="cashHistory" class="cash_tabcontent tabcnt_cash1">
+            <section class="cashH_section01">
+              <p class="available_cash">
+                <b>사용가능 휘게북스 캐시</b>
+                <span>20,000</span>
+                캐시
+              </p>
+            </section>
 
-					<table class="cash_charging_table cash_check_table">
-						<colgroup>
-							<col style="width:29%;">
-							<col style="width:40%;">
-							<col style="width:31%;">
-						</colgroup>
-						<tr>
-							<th>충전 날짜</th>
-							<th>충전 금액 및 결제수단</th>
-							<th>취소</th>
-						</tr>
-					   <tr>
-							<td>2018.05.05</td>
-							<td>+ 5,500 캐시 (휴대폰)</td>
-							<td>-</td>
-						</tr>
-						<tr>
-							<td>2017.12.15</td>
-							<td>+ 100,000 캐시 (신용카드)</td>
-							<td>취소 완료</td>
-						</tr>
-						<tr class="no_data">
-							<td colspan="3">조회된 데이터가 없습니다.</td>
-						</tr>
-					</table>
+            <section class="cashH_section02">
+              <div class="check_period_box">
+                <p class="cashH_check_txt">조회기간</p>
+                <div class="check_period_input_box">
+                  <div class="first_select_year_box">
+                    <select class="first_select_year">
+                      <option value="">2017년</option>
+                      <option value="">2016년</option>
+                      <option value="">2015년</option>
+                    </select>
+                  </div>
+                  <div class="first_select_month_box">
+                    <select class="first_select_month">
+                      <option value="">12월</option>
+                      <option value="">1월</option>
+                      <option value="">2월</option>
+                      <option value="">3월</option>
+                      <option value="">3월</option>
+                    </select>
+                  </div>
+                  <span class="bar">&#9472;</span>
+                  <div class="second_select_year_box">
+                    <select class="second_select_year">
+                      <option value="">2017년</option>
+                      <option value="">2016년</option>
+                      <option value="">2015년</option>
+                    </select>
+                  </div>
+                  <div class="second_select_month_box">
+                    <select class="second_select_month">
+                      <option value="">12월</option>
+                      <option value="">1월</option>
+                      <option value="">2월</option>
+                      <option value="">3월</option>
+                      <option value="">3월</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
 
-					<table class="cash_using_table cash_check_table">
-						<colgroup>
-							<col style="width:29%;">
-							<col style="width:40%;">
-							<col style="width:31%;">
-						</colgroup>
-						<tr>
-							<th>사용 날짜</th>
-							<th>사용 내용</th>
-							<th>사용 캐시</th>
-						</tr>
-					   <tr>
-							<td>2018.04.01</td>
-							<td>도서 구매</td>
-							<td>- 11,000 캐시</td>
-						</tr>
-						<tr>
-							<td>2017.12.15</td>
-							<td>웹소설 구매</td>
-							<td>- 1,500 캐시</td>
-						</tr>
-						<!-- <tr class="no_data">
+              <div class="check_period_box">
+                <p class="cashH_check_txt">충전/사용 구분</p>
+                <div class="check_period_radio_box">
+                  <label class="charge_usage_radio">
+                    <input
+                      type="radio"
+                      checked="checked"
+                      name="charge_usage_radio"
+                      class="charge_reserve"
+                      value="chargeReserve"
+                    />
+                    <span class="cash_charge_usage_checkmark"></span>
+                    충전/적립
+                  </label>
+                  <label class="charge_usage_radio">
+                    <input
+                      type="radio"
+                      name="charge_usage_radio"
+                      class="usage_extinction"
+                      value="usageExtinction"
+                    />
+                    <span class="cash_charge_usage_checkmark"></span>
+                    사용/소멸
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <button type="button" class="cash_state_check_btn">조회하기</button>
+
+            <table class="cash_charging_table cash_check_table">
+              <colgroup>
+                <col style="width: 29%" />
+                <col style="width: 40%" />
+                <col style="width: 31%" />
+              </colgroup>
+              <tr>
+                <th>충전 날짜</th>
+                <th>충전 금액 및 결제수단</th>
+                <th>취소</th>
+              </tr>
+              <tr>
+                <td>2018.05.05</td>
+                <td>+ 5,500 캐시 (휴대폰)</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>2017.12.15</td>
+                <td>+ 100,000 캐시 (신용카드)</td>
+                <td>취소 완료</td>
+              </tr>
+              <tr class="no_data">
+                <td colspan="3">조회된 데이터가 없습니다.</td>
+              </tr>
+            </table>
+
+            <table class="cash_using_table cash_check_table">
+              <colgroup>
+                <col style="width: 29%" />
+                <col style="width: 40%" />
+                <col style="width: 31%" />
+              </colgroup>
+              <tr>
+                <th>사용 날짜</th>
+                <th>사용 내용</th>
+                <th>사용 캐시</th>
+              </tr>
+              <tr>
+                <td>2018.04.01</td>
+                <td>도서 구매</td>
+                <td>- 11,000 캐시</td>
+              </tr>
+              <tr>
+                <td>2017.12.15</td>
+                <td>웹소설 구매</td>
+                <td>- 1,500 캐시</td>
+              </tr>
+              <!-- <tr class="no_data">
 							<td colspan="3">조회된 데이터가 없습니다.</td>
 						</tr> -->
-					</table>
-					<p class="cash_using_table_txt cash_using_table">영수증 보기는 PC웹을 이용해주시기 바랍니다.</p>
-				</div>
-			</div>
-		</div>
+            </table>
+            <p class="cash_using_table_txt cash_using_table">
+              영수증 보기는 PC웹을 이용해주시기 바랍니다.
+            </p>
+          </div>
+        </div>
+      </div>
+      <footer data-role="footer">
+        <ul class="footer_top">
+          <li><a href="terms.html">이용약관</a></li>
+          <li>
+            <a href="privacy.html">
+              개인정보
+              <br class="m640_block" />
+              취급방침
+            </a>
+          </li>
+          <li>
+            <a href="memberInfo.html">
+              이메일
+              <br class="m640_block" />
+              무단수집거부
+            </a>
+          </li>
+          <!--<li><a href="">FAMILY SITE</a></li> -->
+        </ul>
+        <div class="inner_footer">
+          <ul>
+            <li>
+              <b class="marginR24">휘게 문고</b>
+              <span>대표 김호준</span>
+            </li>
+            <li>
+              충청북도 청주시 상당구 상당로 66
+              <br class="m640_block" />
+              나보나스퀘어 3층
+            </li>
+            <li>
+              고객센터
+              <b>043-259-2600</b>
+              <br class="m640_block" />
+              (AM 10:00 - PM 10:00)
+            </li>
+            <li>
+              이메일
+              <b class="fontNBGR">khi1032@gmail.com</b>
+            </li>
+            <li>사업자 등록번호 789-81-00247</li>
+            <li class="inner_footer_ul2">
+              <ul>
+                <li class="marginR11">
+                  통신판매업 신고번호
+                  <br class="m640_block" />
+                  제2018-충북청주-1111호
+                </li>
+                <li class="business_information">
+                  <a
+                    href="http://www.ftc.go.kr/info/bizinfo/communicationList.jsp"
+                  >
+                    사업자 정보확인 ▶
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li>개인정보 관리 책임자 홍길동</li>
+          </ul>
+          <p class="copyright">&copy;HYGGE books All right Reserved.</p>
+        </div>
+      </footer>
 
-		<?PHP
-			require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-		?>  
-	</div>
-</body>
+      <div
+        data-role="panel"
+        id="menuPanel"
+        data-position="left"
+        data-display="overlay"
+        data-theme="a"
+      >
+        <div class="panel_top">
+          <a class="hygge_logo">HYGGE BOOKS</a>
+          <a href="#wrap" data-rel="close" class="none640 panel_close">닫기</a>
+          <a href="join.html" class="hygge_join" data-ajax="false">회원가입</a>
+        </div>
+
+        <div class="panel_personal">
+          <a href="login.html" class="login_div" data-ajax="false">
+            <button class="login_btn personal_btn">
+              <span class="login_state">OFF</span>
+            </button>
+            <span>로그인</span>
+          </a>
+          <a class="basket_div" href="cart.html">
+            <button class="basket_btn personal_btn">
+              <span class="basket_state">0</span>
+            </button>
+            <span>장바구니</span>
+          </a>
+          <a class="package_div" href="order.html">
+            <button class="package_btn personal_btn">
+              <span class="package_state">0</span>
+            </button>
+            <span>주문</span>
+          </a>
+        </div>
+
+        <div
+          class="panel_category"
+          data-role="collapsible-set"
+          data-corners="false"
+          data-iconpos="right"
+        >
+          <div data-role="collapsible" data-collapsed="false">
+            <h3>국내도서</h3>
+            <ul>
+              <li>
+                <ul>
+                  <li>소설</li>
+                  <li>시/에세이</li>
+                  <li>경제/경영</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>자기계발</li>
+                  <li>인문</li>
+                  <li>역사/문화</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>종교</li>
+                  <li>정치/사회</li>
+                  <li>예술/대중문화</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>과학</li>
+                  <li>기술/공학</li>
+                  <li>컴퓨터/IT</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>유아(0세~7세)</li>
+                  <li>어린이(초등)</li>
+                  <li>어린이전집</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>어린어영어</li>
+                  <li>청소년</li>
+                  <li>초등참고서</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>중/고등참고서</li>
+                  <li>대학교재</li>
+                  <li>취업/수험서</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>외국어</li>
+                  <li>가정/육아</li>
+                  <li>건강</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>여행</li>
+                  <li>요리</li>
+                  <li>취미/실용/스포츠</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>잡지</li>
+                  <li>만화</li>
+                  <li>한국소개도서</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div data-role="collapsible">
+            <h3>해외도서</h3>
+            <ul>
+              <li>
+                <ul>
+                  <li>소설</li>
+                  <li>시/에세이</li>
+                  <li>경제/경영</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>자기계발</li>
+                  <li>인문</li>
+                  <li>역사/문화</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>종교</li>
+                  <li>정치/사회</li>
+                  <li>예술/대중문화</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>과학</li>
+                  <li>기술/공학</li>
+                  <li>컴퓨터/IT</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>유아(0세~7세)</li>
+                  <li>어린이(초등)</li>
+                  <li>어린이전집</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>어린어영어</li>
+                  <li>청소년</li>
+                  <li>초등참고서</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>중/고등참고서</li>
+                  <li>대학교재</li>
+                  <li>취업/수험서</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>외국어</li>
+                  <li>가정/육아</li>
+                  <li>건강</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>여행</li>
+                  <li>요리</li>
+                  <li>취미/실용/스포츠</li>
+                </ul>
+              </li>
+              <li>
+                <ul>
+                  <li>잡지</li>
+                  <li>만화</li>
+                  <li>한국소개도서</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <a
+          href="javascript:void()"
+          data-corners="false"
+          data-iconpos="right"
+          class="go_webNovel ui-btn ui-btn-icon-right ui-btn-inherit ui-icon-arrow-r"
+        >
+          웹소설
+        </a>
+
+        <div class="panel_subMenu">
+          <div>
+            <div onclick="location.href='faq.html'" class="sub_customer_div">
+              <button></button>
+              <p>고객센터</p>
+            </div>
+            <div class="sub_event_div">
+              <button></button>
+              <p>이벤트</p>
+            </div>
+            <div class="sub_fancy_div">
+              <button></button>
+              <p>팬시몰</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel_sns">
+          <a
+            href="https://www.instagram.com/explore/tags/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0/"
+            target="_blank"
+          >
+            <img src="asset/img/m_sns_instagram.png" alt="휘게 인스타그램" />
+          </a>
+          <a
+            href="https://www.facebook.com/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0-1950093218647609/"
+            target="_blank"
+          >
+            <img src="asset/img/m_sns_facebook.png" alt="휘게 페이스북" />
+          </a>
+          <a href="https://pf.kakao.com/_xfdxgxkxl" target="_blank">
+            <img src="asset/img/m_sns_kakaoplus.png" alt="휘게 카카오플러스" />
+          </a>
+        </div>
+        <!--<ul data-role="listview">
+            <li>
+                <a href="<%=ctxPath%>/common/settingmobile/selectRepCustnoMobile.do">설정 메뉴</a>
+            </li>
+            <li data-icon="power">
+                <a href="<%=ctxPath%>/common/authmobile/logoutMobile.do">Logout</a>
+            </li>
+        </ul>-->
+      </div>
+    </div>
+  </body>
 </html>

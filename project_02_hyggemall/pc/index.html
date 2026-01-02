@@ -1,352 +1,732 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head>
-    <?PHP
-        define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_02_hyggemall/pc/asset/inc/' ) ;           
-        require_once ( BASIC_INCLUDE . 'head.html' ) ;
-    ?>  
-    <title>HYGGE</title>    
- </head>
- <body>
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'header.html' ) ;
-    ?>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="" />
+    <meta name="Author" content="최수진" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <link rel="stylesheet" type="text/css" href="asset/css/base.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/font.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/common.css" />
+    <script type="text/javascript" src="asset/js/jquery-2.2.3.min.js"></script>
+    <script type="text/javascript" src="asset/js/common.js"></script>
+    <script type="text/javascript" src="asset/js/layerPopup.js"></script>
 
-	<section class="section01">
-	    <div class="innner_section01">
-            <div class="section01_left">
-                <h2>휘게 이슈 픽</h2>
-                <p>이슈,<br>트렌드를 읽다.</p>
-                <div class="issue_btn">
-                    <button class="btn i_w red-border issue_btn_on">주간</button>
-                    <button class="btn i_m red-border">월간</button>
-                </div>
-	        </div>
-	        <div class="section01_right">
-                <ul class="issue_weekly">
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_01.jpg" alt="" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_02.jpg" alt="" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_03.jpg" alt="" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_04.jpg" alt="" />
-                        </a>
-                    </li>                    
-	            </ul>
-	            <ul class="issue_monthly">
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_02.jpg" alt="" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_04.jpg" alt="" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_01.jpg" alt="" />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="detail.html">
-                            <img src ="asset/img/main_issu_03.jpg" alt="" />
-                        </a>
-                    </li>
-	            </ul>
-	        </div>
-	    </div>
-	</section>	
-	<section class="section02">
-	    <h3># 새로나온책</h3>
-	    <div class="section02_left">
-            <a href="">
-	            <img src ="asset/img/main_new_02.jpg" alt="">                
+    <!-- index -->
+    <link rel="stylesheet" type="text/css" href="asset/css/index.css" />
+    <script type="text/javascript" src="asset/js/index.js"></script>
+
+    <!-- join/join_completer -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/join.css" />
+
+    <!-- bestseller -->
+    <link rel="stylesheet" type="text/css" href="asset/css/bestseller.css" />
+
+    <!-- event -->
+    <link rel="stylesheet" type="text/css" href="asset/css/event.css" />
+
+    <!-- memverInfo -->
+    <link rel="stylesheet" type="text/css" href="asset/css/memberInfo.css" />
+
+    <!-- login -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/login.css" />
+    <!-- find -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/find.css" />
+
+    <!-- newbook -->
+    <link rel="stylesheet" type="text/css" href="asset/css/newbook.css" />
+
+    <!-- search -->
+    <link rel="stylesheet" type="text/css" href="asset/css/search.css" />
+
+    <!-- detail -->
+    <link rel="stylesheet" type="text/css" href="asset/css/detail.css" />
+    <script type="text/javascript" src="asset/js/detail.js"></script>
+
+    <!-- faq -->
+    <link rel="stylesheet" type="text/css" href="asset/css/faq.css" />
+    <!-- notice -->
+    <link rel="stylesheet" type="text/css" href="asset/css/notice.css" />
+
+    <!-- cart -->
+    <link rel="stylesheet" type="text/css" href="asset/css/cart.css" />
+
+    <!-- order -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order.css" />
+    <!-- order_complete -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="asset/css/order_complete.css"
+    />
+    <!-- order_list -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order_list.css" />
+
+    <title>HYGGE</title>
+  </head>
+  <body>
+    <header>
+      <div class="top_menu">
+        <div class="inner_topmenu">
+          <ul class="top_category">
+            <li class="category_on">북스토어</li>
+            <!--                    <li><a href="">북스토어</a></li>-->
+            <li>
+              <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+            </li>
+          </ul>
+          <div class="top_right">
+            <button class="join_btn" onclick="location.href='join.html'">
+              회원가입
+            </button>
+            <!--                <button class="bookmark" onclick="bookmark()">즐겨찾기 추가</button>-->
+            <a
+              href="https://www.instagram.com/explore/tags/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_instagram.png" alt="휘게 인스타그램" />
             </a>
-	        <div class="section02_left_txt">
-	            <a href="" class="newbook_title">35년.1</a>	            
-	            <p class="newbook_subtitle">1901-1915 무단통치와 함께 시작된 저항</p>    
-	            <p class="newbook_author">박시백 글그림 · 비아북</p>    
-	            <div class="newbook_price_box">
-	                <p class="newbook_price">15,210<span>원</span></p>
-	                <p class="benefit_price">10%</p>
-	                <p class="benefit_point">5%</p>
-	            </div>   
-	            <p class="newbook_txt">원형으로서의 35년의 역사를 그리다! 일본에 강제 병합된 1910년부터 1945년 해방까지 일제강점기 부단한, 그리고 치열한 우리의 역사를 다룬 박시백의 대하역사만화 『35년』 제1권 《1910-1915 무단통치와 함께 시작된 저항》. 《조선왕조실록》집필이 강제로 멈춰버린 시기 이후의 역사에 주목한 저자는 《박시백의 조...</p>
-	        </div>
-	    </div>
-	    <div class="section02_right">
-	        <ul>
-	            <li>
-	                <a href="">
-	                    <img src ="asset/img/main_new_01_thumb.jpg" alt="">
-	                </a>
-	            </li>
-	            <li class="newbook_tumnb_on">
-	                <a href="">
-	                    <img src ="asset/img/main_new_02_thumb.jpg" alt="">
-	                </a>
-	            </li>
-	            <li>
-	                <a href="">
-	                    <img src ="asset/img/main_new_01_thumb.jpg" alt="">
-	                </a>
-	            </li>
-	            <li>
-	                <a href="">
-                        <img src ="asset/img/main_new_01_thumb.jpg" alt="">
-	                </a>
-	            </li>
-	            <li>
-	                <a href="">
-	                    <img src ="asset/img/main_new_01_thumb.jpg" alt="">
-	                </a>
-	            </li>
-	            <li>
-	                <a href="">
-	                    <img src ="asset/img/main_new_01_thumb.jpg" alt="">
-	                </a>
-	            </li>
-	        </ul>
-	    </div>
-	</section>
-	<section class="section03">
-	    <article class="realtime_searchbook_box">
-            <div class="section03_top">
-                <h3># 실시간 검색북</h3>
-                <button class="realtime_reset_btn"></button>
-	        </div>
-	        <ul class="realtime_list">
-	            <li><a href="cash.html">1<span>거의 모든 시간의 역사</span></a></li>
-	            <li><a href="cash.html">2<span>말만 들어도 힘이 나네요</span></a></li>
-                <li><a href="detail.html">3<span>[세트] 플루타르코스 영웅전 전집(상)(완역판)</span></a></li>
-	            <li><a href="detail.html">4<span>우리의 죽음이 삶이 되려면</span></a></li>
-	            <li><a href="detail.html">5<span>긍정의 말습관</span></a></li>
-	        </ul>
-	    </article>
-	    <article class="event_box">
-	         <div class="section03_top">
-                <h3># EVENT</h3>
-                <div class="event_btn_box">
-                    <span class="event_pages"><span class="event_page_num">1</span>&nbsp;/&nbsp;<span class="event_total_num">0</span></span>
-                    <button class="event_prev event_btn" onclick="javascript:prevItem();"></button>
-                    <button class="event_next event_btn" onclick="javascript:nextItem();"></button>
+            <a
+              href="https://www.facebook.com/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0-1950093218647609/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_facebook.png" alt="휘게 페이스북" />
+            </a>
+            <a href="https://pf.kakao.com/_xfdxgxkxl" target="_blank">
+              <img src="asset/img/sns_kakaoplus.png" alt="휘게 카카오플러스" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="inner_header">
+        <div class="header">
+          <h1>
+            <a href="index.html">
+              <img src="asset/img/hygge_top.png" alt="휘게 북스토어" />
+            </a>
+          </h1>
+          <div class="search_box">
+            <div class="select_box">
+              <span class="search_item">통합검색</span>
+              <ul>
+                <li>통합검색</li>
+                <li>국내도서</li>
+                <li>해외도서</li>
+                <li>웹소설</li>
+                <li>팬시몰</li>
+              </ul>
+            </div>
+            <span class="vertical_line"></span>
+            <input
+              type="text"
+              class="search_text"
+              placeholder="검색어를 입력해주세요."
+            />
+            <input
+              type="button"
+              class="search_btn"
+              onclick="location.href='search.html'"
+            />
+          </div>
+          <div class="personal">
+            <button
+              class="login_btn personal_btn"
+              onclick="location.href='login.html'"
+            >
+              <span class="yellow-bg login_state">OFF</span>
+            </button>
+            <button
+              class="basket_btn personal_btn"
+              onclick="location.href='cart.html'"
+            >
+              <span class="yellow-bg basket_state">0</span>
+            </button>
+            <button
+              class="package_btn personal_btn"
+              onclick="location.href='order_list.html'"
+            >
+              <span class="yellow-bg package_state">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="gnb">
+        <div class="gnb_inner">
+          <div class="allcategory_box">
+            <button class="allcategory">
+              전체카테고리
+              <!--
+                    <img  name="img/fullMenu_close.png"  src="asset/img/fullMenu.png" alt="전체카테고리">
+                    <span>전체카테고리</span>
+                    -->
+            </button>
+            <ul class="allcategory_depth1">
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">국내도서</a>
+                <div class="allcategory_depth2" style="width: 544px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">가정/육아</a></li>
+                    <li><a href="">건강</a></li>
+                    <li><a href="">여행</a></li>
+                    <li><a href="">요리</a></li>
+                    <li><a href="">취미/실용/스포츠</a></li>
+                    <li><a href="">잡지</a></li>
+                    <li><a href="">만화</a></li>
+                    <li><a href="">한국소개도서</a></li>
+                  </ul>
                 </div>
-	        </div>
-            <div class="event_box_img">
-                <a href="event.html"><img src ="asset/img/membershipEvent.jpg" class="event_img1" /></a>
-                <a href="event.html"><img src ="asset/img/pointEvent.jpg" class="event_img2" /></a>
-            </div>
-	    </article>
-	</section>
-	<section class="section04">
-	    <div class="section04_top">
-	        <h3># 베스트 셀러</h3>
-	        <div class="section04_btn">
-	            <button class="btn b_w red-border best_btn_on">주간</button>
-                <button class="btn b_m red-border">월간</button>
-                <a href="" class="best_more_btn">더보기</a>
-	        </div>
-	    </div>
-	    <div class="inner_section04">
-            <div class="section04_list_btn">
-                <button class="section04_prev s4_list_btn"><img src ="asset/img/prev_l.png" alt=""></button>
-                <button class="section04_next s4_list_btn"><img src ="asset/img/next_l.png" alt=""></button>
-            </div>
-	        <div class="section04_best">
-	            <ul class="best_weekly">
-	                <li>
-	                    <a href="memberInfo.html">
-	                        <img src ="asset/img/main_best_01.jpg" alt="" />
-	                        <span class="book_title">불행 피하기 기술</span>
-	                        <span class="book_author">롤프 도벨리 저</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="memberInfo.html">
-	                        <img src ="asset/img/main_best_02.jpg" alt="" />
-	                        <span class="book_title">365일 소박한 레시피와 일상</span>
-	                        <span class="book_author">와타나베 유코 저</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="memberInfo.html">
-	                        <img src ="asset/img/main_best_03.jpg" alt="" />
-	                        <span class="book_title">세계를 건너 너에게 갈게</span>
-	                        <span class="book_author">이꽃님 저</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="memberInfo.html">
-	                        <img src ="asset/img/main_best_04.jpg" alt="" />
-	                        <span class="book_title">Still Me (미국판)</span>
-	                        <span class="book_author">Jojo Moyes</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="memberInfo.html">
-	                        <img src ="asset/img/main_best_05.jpg" alt="" />
-	                        <span class="book_title">Fire and Fury (트럼프 폭로 서적 ‘화염과 분노’) Inside the ...</span>
-	                        <span class="book_author">Michael Wolff</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_02.jpg" alt="" />
-	                        <span class="book_title">365일 소박한 레시피와 일상</span>
-	                        <span class="book_author">와타나베 유코 저</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_04.jpg" alt="" />
-	                        <span class="book_title">Still Me (미국판)</span>
-	                        <span class="book_author">Jojo Moyes</span>
-	                    </a>
-	                </li>
-	            </ul>
-	            <ul class="best_monthly">
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_02.jpg" alt="" />
-	                        <span class="book_title">365일 소박한 레시피와 일상</span>
-	                        <span class="book_author">와타나베 유코 저</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_03.jpg" alt="" />
-	                        <span class="book_title">세계를 건너 너에게 갈게</span>
-	                        <span class="book_author">이꽃님 저</span>
-	                    </a>
-	                </li>
-	               <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_04.jpg" alt="" />
-	                        <span class="book_title">Still Me (미국판)</span>
-	                        <span class="book_author">Jojo Moyes</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_01.jpg" alt="" />
-	                        <span class="book_title">불행 피하기 기술</span>
-	                        <span class="book_author">롤프 도벨리 저</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_05.jpg" alt="" />
-	                        <span class="book_title">Fire and Fury (트럼프 폭로 서적 ‘화염과 분노’) Inside the ...</span>
-	                        <span class="book_author">Michael Wolff</span>
-	                    </a>
-	                </li>
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_02.jpg" alt="" />
-	                        <span class="book_title">365일 소박한 레시피와 일상</span>
-	                        <span class="book_author">와타나베 유코 저</span>
-	                    </a>
-	                </li>	               
-	                <li>
-	                    <a href="detail.html">
-	                        <img src ="asset/img/main_best_04.jpg" alt="" />
-	                        <span class="book_title">Still Me (미국판)</span>
-	                        <span class="book_author">Jojo Moyes</span>
-	                    </a>
-	                </li>
-	            </ul>
-	        </div>
-	    </div>
-	</section>
-	<section class="section05">
-	    <h3># 휘게 테마 북</h3>
-	    <div class="innner_section05">
-	        <ul>
-	            <li>
-                    <span class="section5_book_img">
-                        <img src ="asset/img/main_theme_01.jpg" alt="">
-                    </span>
-	                <a href="">
-	                    <span># 자소서</span>
-	                </a>
-	            </li>
-	            <li>
-                    <span class="section5_book_img">
-                        <img src ="asset/img/main_theme_02.jpg" alt="">
-                    </span>
-	                <a href="">
-	                    <span># 제 4차<br>산업혁명</span>
-	                </a>
-	            </li>
-	            <li>
-                    <span class="section5_book_img">
-                        <img src ="asset/img/main_theme_03.jpg" alt="">
-                    </span>
-	                <a href="">
-	                    <span># 공인중개사</span>
-	                </a>
-	            </li>
-	            <li>
-                    <span class="section5_book_img">
-                        <img src ="asset/img/main_theme_04.jpg" alt="">
-                    </span>
-	                <a href="">
-	                    <span># 미세먼지</span>
-	                </a>
-	            </li>
-	            <li>
-                    <span class="section5_book_img">
-                        <img src ="asset/img/main_theme_05.jpg" alt="">
-                    </span>
-	                <a href="">
-	                    <span># DIY</span>
-	                </a>
-	            </li>
-	        </ul>
-	    </div>
-	</section>
-	<section class="section06">
-	    <div class="innner_section06">
-	        <div class="section06_left">
-                <div class="section06_notice">
-                    <p>공지사항</p>
-                    <span class="verti_line"></span>
-                    <ul class="section06_notice_ul">
-                        <li class="rollup"><a href="notice.html">휘게북스토어 이용약관 및 개인정보취급방침 변경 안내 (2018년 5월 1일부터 시행)</a></li>
-                        <li class="hidden"><a href="notice.html">나</a></li>
-                        <li class="hidden"><a href="notice.html">다</a></li>
-                        <li class="hidden"><a href="notice.html">라</a></li>
-                    </ul>
-	            </div>
-	            <div class="section06_btn">
-	                <button class="up_btn"></button>
-	                <button class="down_btn"></button>
-	            </div>
-	        </div>
-	        <div class="section06_right">
-	            <p>고객샌터</p>
-                <span class="verti_line"></span>
-                <span class="section06_number"><b>043-259-2600</b> (AM 10:00 - PM 10:00)</span>
-	        </div>
-	    </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">해외도서</a>
+                <div class="allcategory_depth2" style="width: 364px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">웹소설</a>
+                <div class="allcategory_depth2" style="width: 184px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+              </li>
+            </ul>
+          </div>
+          <ul class="gnb_ul">
+            <li><a href="newbook.html">새로 나온 책</a></li>
+            <li><a href="bestseller.html">베스트셀러</a></li>
+            <li><a href="javascript:void()">국내도서</a></li>
+            <li><a href="javascript:void()">해외도서</a></li>
+            <li><a href="javascript:void()">웹소설</a></li>
+          </ul>
+          <a href="event.html" class="event_gnb red-color">이벤트</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="section01">
+      <div class="innner_section01">
+        <div class="section01_left">
+          <h2>휘게 이슈 픽</h2>
+          <p>
+            이슈,
+            <br />
+            트렌드를 읽다.
+          </p>
+          <div class="issue_btn">
+            <button class="btn i_w red-border issue_btn_on">주간</button>
+            <button class="btn i_m red-border">월간</button>
+          </div>
+        </div>
+        <div class="section01_right">
+          <ul class="issue_weekly">
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_01.jpg" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_02.jpg" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_03.jpg" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_04.jpg" alt="" />
+              </a>
+            </li>
+          </ul>
+          <ul class="issue_monthly">
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_02.jpg" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_04.jpg" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_01.jpg" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_issu_03.jpg" alt="" />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
-    
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-    ?>
-</body>
+    <section class="section02">
+      <h3># 새로나온책</h3>
+      <div class="section02_left">
+        <a href="">
+          <img src="asset/img/main_new_02.jpg" alt="" />
+        </a>
+        <div class="section02_left_txt">
+          <a href="" class="newbook_title">35년.1</a>
+          <p class="newbook_subtitle">1901-1915 무단통치와 함께 시작된 저항</p>
+          <p class="newbook_author">박시백 글그림 · 비아북</p>
+          <div class="newbook_price_box">
+            <p class="newbook_price">
+              15,210
+              <span>원</span>
+            </p>
+            <p class="benefit_price">10%</p>
+            <p class="benefit_point">5%</p>
+          </div>
+          <p class="newbook_txt">
+            원형으로서의 35년의 역사를 그리다! 일본에 강제 병합된 1910년부터
+            1945년 해방까지 일제강점기 부단한, 그리고 치열한 우리의 역사를 다룬
+            박시백의 대하역사만화 『35년』 제1권 《1910-1915 무단통치와 함께
+            시작된 저항》. 《조선왕조실록》집필이 강제로 멈춰버린 시기 이후의
+            역사에 주목한 저자는 《박시백의 조...
+          </p>
+        </div>
+      </div>
+      <div class="section02_right">
+        <ul>
+          <li>
+            <a href="">
+              <img src="asset/img/main_new_01_thumb.jpg" alt="" />
+            </a>
+          </li>
+          <li class="newbook_tumnb_on">
+            <a href="">
+              <img src="asset/img/main_new_02_thumb.jpg" alt="" />
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <img src="asset/img/main_new_01_thumb.jpg" alt="" />
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <img src="asset/img/main_new_01_thumb.jpg" alt="" />
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <img src="asset/img/main_new_01_thumb.jpg" alt="" />
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <img src="asset/img/main_new_01_thumb.jpg" alt="" />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section03">
+      <article class="realtime_searchbook_box">
+        <div class="section03_top">
+          <h3># 실시간 검색북</h3>
+          <button class="realtime_reset_btn"></button>
+        </div>
+        <ul class="realtime_list">
+          <li>
+            <a href="cash.html">
+              1
+              <span>거의 모든 시간의 역사</span>
+            </a>
+          </li>
+          <li>
+            <a href="cash.html">
+              2
+              <span>말만 들어도 힘이 나네요</span>
+            </a>
+          </li>
+          <li>
+            <a href="detail.html">
+              3
+              <span>[세트] 플루타르코스 영웅전 전집(상)(완역판)</span>
+            </a>
+          </li>
+          <li>
+            <a href="detail.html">
+              4
+              <span>우리의 죽음이 삶이 되려면</span>
+            </a>
+          </li>
+          <li>
+            <a href="detail.html">
+              5
+              <span>긍정의 말습관</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+      <article class="event_box">
+        <div class="section03_top">
+          <h3># EVENT</h3>
+          <div class="event_btn_box">
+            <span class="event_pages">
+              <span class="event_page_num">1</span>
+              &nbsp;/&nbsp;
+              <span class="event_total_num">0</span>
+            </span>
+            <button
+              class="event_prev event_btn"
+              onclick="javascript:prevItem();"
+            ></button>
+            <button
+              class="event_next event_btn"
+              onclick="javascript:nextItem();"
+            ></button>
+          </div>
+        </div>
+        <div class="event_box_img">
+          <a href="event.html">
+            <img src="asset/img/membershipEvent.jpg" class="event_img1" />
+          </a>
+          <a href="event.html">
+            <img src="asset/img/pointEvent.jpg" class="event_img2" />
+          </a>
+        </div>
+      </article>
+    </section>
+    <section class="section04">
+      <div class="section04_top">
+        <h3># 베스트 셀러</h3>
+        <div class="section04_btn">
+          <button class="btn b_w red-border best_btn_on">주간</button>
+          <button class="btn b_m red-border">월간</button>
+          <a href="" class="best_more_btn">더보기</a>
+        </div>
+      </div>
+      <div class="inner_section04">
+        <div class="section04_list_btn">
+          <button class="section04_prev s4_list_btn">
+            <img src="asset/img/prev_l.png" alt="" />
+          </button>
+          <button class="section04_next s4_list_btn">
+            <img src="asset/img/next_l.png" alt="" />
+          </button>
+        </div>
+        <div class="section04_best">
+          <ul class="best_weekly">
+            <li>
+              <a href="memberInfo.html">
+                <img src="asset/img/main_best_01.jpg" alt="" />
+                <span class="book_title">불행 피하기 기술</span>
+                <span class="book_author">롤프 도벨리 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="memberInfo.html">
+                <img src="asset/img/main_best_02.jpg" alt="" />
+                <span class="book_title">365일 소박한 레시피와 일상</span>
+                <span class="book_author">와타나베 유코 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="memberInfo.html">
+                <img src="asset/img/main_best_03.jpg" alt="" />
+                <span class="book_title">세계를 건너 너에게 갈게</span>
+                <span class="book_author">이꽃님 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="memberInfo.html">
+                <img src="asset/img/main_best_04.jpg" alt="" />
+                <span class="book_title">Still Me (미국판)</span>
+                <span class="book_author">Jojo Moyes</span>
+              </a>
+            </li>
+            <li>
+              <a href="memberInfo.html">
+                <img src="asset/img/main_best_05.jpg" alt="" />
+                <span class="book_title">
+                  Fire and Fury (트럼프 폭로 서적 ‘화염과 분노’) Inside the ...
+                </span>
+                <span class="book_author">Michael Wolff</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_02.jpg" alt="" />
+                <span class="book_title">365일 소박한 레시피와 일상</span>
+                <span class="book_author">와타나베 유코 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_04.jpg" alt="" />
+                <span class="book_title">Still Me (미국판)</span>
+                <span class="book_author">Jojo Moyes</span>
+              </a>
+            </li>
+          </ul>
+          <ul class="best_monthly">
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_02.jpg" alt="" />
+                <span class="book_title">365일 소박한 레시피와 일상</span>
+                <span class="book_author">와타나베 유코 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_03.jpg" alt="" />
+                <span class="book_title">세계를 건너 너에게 갈게</span>
+                <span class="book_author">이꽃님 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_04.jpg" alt="" />
+                <span class="book_title">Still Me (미국판)</span>
+                <span class="book_author">Jojo Moyes</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_01.jpg" alt="" />
+                <span class="book_title">불행 피하기 기술</span>
+                <span class="book_author">롤프 도벨리 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_05.jpg" alt="" />
+                <span class="book_title">
+                  Fire and Fury (트럼프 폭로 서적 ‘화염과 분노’) Inside the ...
+                </span>
+                <span class="book_author">Michael Wolff</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_02.jpg" alt="" />
+                <span class="book_title">365일 소박한 레시피와 일상</span>
+                <span class="book_author">와타나베 유코 저</span>
+              </a>
+            </li>
+            <li>
+              <a href="detail.html">
+                <img src="asset/img/main_best_04.jpg" alt="" />
+                <span class="book_title">Still Me (미국판)</span>
+                <span class="book_author">Jojo Moyes</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section05">
+      <h3># 휘게 테마 북</h3>
+      <div class="innner_section05">
+        <ul>
+          <li>
+            <span class="section5_book_img">
+              <img src="asset/img/main_theme_01.jpg" alt="" />
+            </span>
+            <a href="">
+              <span># 자소서</span>
+            </a>
+          </li>
+          <li>
+            <span class="section5_book_img">
+              <img src="asset/img/main_theme_02.jpg" alt="" />
+            </span>
+            <a href="">
+              <span>
+                # 제 4차
+                <br />
+                산업혁명
+              </span>
+            </a>
+          </li>
+          <li>
+            <span class="section5_book_img">
+              <img src="asset/img/main_theme_03.jpg" alt="" />
+            </span>
+            <a href="">
+              <span># 공인중개사</span>
+            </a>
+          </li>
+          <li>
+            <span class="section5_book_img">
+              <img src="asset/img/main_theme_04.jpg" alt="" />
+            </span>
+            <a href="">
+              <span># 미세먼지</span>
+            </a>
+          </li>
+          <li>
+            <span class="section5_book_img">
+              <img src="asset/img/main_theme_05.jpg" alt="" />
+            </span>
+            <a href="">
+              <span># DIY</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section06">
+      <div class="innner_section06">
+        <div class="section06_left">
+          <div class="section06_notice">
+            <p>공지사항</p>
+            <span class="verti_line"></span>
+            <ul class="section06_notice_ul">
+              <li class="rollup">
+                <a href="notice.html">
+                  휘게북스토어 이용약관 및 개인정보취급방침 변경 안내 (2018년
+                  5월 1일부터 시행)
+                </a>
+              </li>
+              <li class="hidden"><a href="notice.html">나</a></li>
+              <li class="hidden"><a href="notice.html">다</a></li>
+              <li class="hidden"><a href="notice.html">라</a></li>
+            </ul>
+          </div>
+          <div class="section06_btn">
+            <button class="up_btn"></button>
+            <button class="down_btn"></button>
+          </div>
+        </div>
+        <div class="section06_right">
+          <p>고객샌터</p>
+          <span class="verti_line"></span>
+          <span class="section06_number">
+            <b>043-259-2600</b>
+            (AM 10:00 - PM 10:00)
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer_terms">
+        <div class="footer_terms_box">
+          <ul class="terms_box">
+            <li><a href="javascript:void()">이용약관</a></li>
+            <li><a href="javascript:void()">개인정보취급방침</a></li>
+            <li><a href="javascript:void()">이메일무단수집거부</a></li>
+          </ul>
+          <button class="top_btn">TOP</button>
+        </div>
+      </div>
+      <div class="inner_footer">
+        <img class="footer_logo" src="asset/img/hygge_bottom.png" alt="휘게" />
+        <div class="footer">
+          <ul>
+            <li class="nbg_bold">휘게문고</li>
+            <li>대표 김호준</li>
+          </ul>
+          <ul>
+            <li>충청북도 청주시 상당구 상당로 66 나보나스퀘어 3층</li>
+            <li>전화번호 043-259-2600</li>
+            <li>
+              <a href="mailto:khi1032@gmail.com">이메일 khi1032@gmail.com</a>
+            </li>
+          </ul>
+          <ul>
+            <li>사업자 등록번호 789-81-00247</li>
+            <li>통신판매업 신고번호 제2018-충북청주-1111호</li>
+            <li>
+              <a
+                class="business_information"
+                href="http://www.ftc.go.kr/info/bizinfo/communicationList.jsp"
+              >
+                사업자 정보확인 &#11208;
+              </a>
+            </li>
+          </ul>
+          <p>개인정보 관리 책임자 홍길동</p>
+          <p class="copyright">&copy;HYGGE books All right Reserved.</p>
+        </div>
+        <div class="familysite">
+          <span class="family_item">FAMILY SITE</span>
+          <ul>
+            <li>FAMILY SITE</li>
+            <li>
+              <a href="http://www.navona.co.kr/" target="_blank">
+                나보나 스퀘어
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

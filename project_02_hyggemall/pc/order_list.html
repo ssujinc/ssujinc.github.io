@@ -1,305 +1,660 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head>
-    <?PHP
-        define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_02_hyggemall/pc/asset/inc/' ) ;           
-        require_once ( BASIC_INCLUDE . 'head.html' ) ;
-    ?>  
-    <title>Order List</title>    
-</head>
-<body>
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'header.html' ) ;
-    ?>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="" />
+    <meta name="Author" content="최수진" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <link rel="stylesheet" type="text/css" href="asset/css/base.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/font.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/common.css" />
+    <script type="text/javascript" src="asset/js/jquery-2.2.3.min.js"></script>
+    <script type="text/javascript" src="asset/js/common.js"></script>
+    <script type="text/javascript" src="asset/js/layerPopup.js"></script>
 
-	<section class="path">
-	    <p class="path_home">홈</p>    
-	    <p class="no_path_box"><a href="">마이페이지</a></p>
-	    <div class="path_box">
-            <p class="path_location">
-                <a href="">주문/취소 내역 조회</a>
-                <span class="select_arrow"></span>
-            </p>
-            <div class="path_location_box">
-                <ul>
-                    <li><a href="">주문/취소 내역 조회</a></li>
-                    <li><a href="">자주묻는 질문</a></li>
-                </ul>
-            </div>
-	    </div>
-	</section>
-	<section class="orderL_section01">
-        <div class="orderL_inner_section01">
-            <h2>주문/취소 내역 조회</h2>
+    <!-- index -->
+    <link rel="stylesheet" type="text/css" href="asset/css/index.css" />
+    <script type="text/javascript" src="asset/js/index.js"></script>
+
+    <!-- join/join_completer -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/join.css" />
+
+    <!-- bestseller -->
+    <link rel="stylesheet" type="text/css" href="asset/css/bestseller.css" />
+
+    <!-- event -->
+    <link rel="stylesheet" type="text/css" href="asset/css/event.css" />
+
+    <!-- memverInfo -->
+    <link rel="stylesheet" type="text/css" href="asset/css/memberInfo.css" />
+
+    <!-- login -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/login.css" />
+    <!-- find -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/find.css" />
+
+    <!-- newbook -->
+    <link rel="stylesheet" type="text/css" href="asset/css/newbook.css" />
+
+    <!-- search -->
+    <link rel="stylesheet" type="text/css" href="asset/css/search.css" />
+
+    <!-- detail -->
+    <link rel="stylesheet" type="text/css" href="asset/css/detail.css" />
+    <script type="text/javascript" src="asset/js/detail.js"></script>
+
+    <!-- faq -->
+    <link rel="stylesheet" type="text/css" href="asset/css/faq.css" />
+    <!-- notice -->
+    <link rel="stylesheet" type="text/css" href="asset/css/notice.css" />
+
+    <!-- cart -->
+    <link rel="stylesheet" type="text/css" href="asset/css/cart.css" />
+
+    <!-- order -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order.css" />
+    <!-- order_complete -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="asset/css/order_complete.css"
+    />
+    <!-- order_list -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order_list.css" />
+
+    <title>Order List</title>
+  </head>
+  <body>
+    <header>
+      <div class="top_menu">
+        <div class="inner_topmenu">
+          <ul class="top_category">
+            <li class="category_on">북스토어</li>
+            <!--                    <li><a href="">북스토어</a></li>-->
+            <li>
+              <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+            </li>
+          </ul>
+          <div class="top_right">
+            <button class="join_btn" onclick="location.href='join.html'">
+              회원가입
+            </button>
+            <!--                <button class="bookmark" onclick="bookmark()">즐겨찾기 추가</button>-->
+            <a
+              href="https://www.instagram.com/explore/tags/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_instagram.png" alt="휘게 인스타그램" />
+            </a>
+            <a
+              href="https://www.facebook.com/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0-1950093218647609/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_facebook.png" alt="휘게 페이스북" />
+            </a>
+            <a href="https://pf.kakao.com/_xfdxgxkxl" target="_blank">
+              <img src="asset/img/sns_kakaoplus.png" alt="휘게 카카오플러스" />
+            </a>
+          </div>
         </div>
-	</section>
+      </div>
+      <div class="inner_header">
+        <div class="header">
+          <h1>
+            <a href="index.html">
+              <img src="asset/img/hygge_top.png" alt="휘게 북스토어" />
+            </a>
+          </h1>
+          <div class="search_box">
+            <div class="select_box">
+              <span class="search_item">통합검색</span>
+              <ul>
+                <li>통합검색</li>
+                <li>국내도서</li>
+                <li>해외도서</li>
+                <li>웹소설</li>
+                <li>팬시몰</li>
+              </ul>
+            </div>
+            <span class="vertical_line"></span>
+            <input
+              type="text"
+              class="search_text"
+              placeholder="검색어를 입력해주세요."
+            />
+            <input
+              type="button"
+              class="search_btn"
+              onclick="location.href='search.html'"
+            />
+          </div>
+          <div class="personal">
+            <button
+              class="login_btn personal_btn"
+              onclick="location.href='login.html'"
+            >
+              <span class="yellow-bg login_state">OFF</span>
+            </button>
+            <button
+              class="basket_btn personal_btn"
+              onclick="location.href='cart.html'"
+            >
+              <span class="yellow-bg basket_state">0</span>
+            </button>
+            <button
+              class="package_btn personal_btn"
+              onclick="location.href='order_list.html'"
+            >
+              <span class="yellow-bg package_state">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="gnb">
+        <div class="gnb_inner">
+          <div class="allcategory_box">
+            <button class="allcategory">
+              전체카테고리
+              <!--
+                    <img  name="img/fullMenu_close.png"  src="asset/img/fullMenu.png" alt="전체카테고리">
+                    <span>전체카테고리</span>
+                    -->
+            </button>
+            <ul class="allcategory_depth1">
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">국내도서</a>
+                <div class="allcategory_depth2" style="width: 544px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">가정/육아</a></li>
+                    <li><a href="">건강</a></li>
+                    <li><a href="">여행</a></li>
+                    <li><a href="">요리</a></li>
+                    <li><a href="">취미/실용/스포츠</a></li>
+                    <li><a href="">잡지</a></li>
+                    <li><a href="">만화</a></li>
+                    <li><a href="">한국소개도서</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">해외도서</a>
+                <div class="allcategory_depth2" style="width: 364px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">웹소설</a>
+                <div class="allcategory_depth2" style="width: 184px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+              </li>
+            </ul>
+          </div>
+          <ul class="gnb_ul">
+            <li><a href="newbook.html">새로 나온 책</a></li>
+            <li><a href="bestseller.html">베스트셀러</a></li>
+            <li><a href="javascript:void()">국내도서</a></li>
+            <li><a href="javascript:void()">해외도서</a></li>
+            <li><a href="javascript:void()">웹소설</a></li>
+          </ul>
+          <a href="event.html" class="event_gnb red-color">이벤트</a>
+        </div>
+      </nav>
+    </header>
+    <section class="path">
+      <p class="path_home">홈</p>
+      <p class="no_path_box"><a href="">마이페이지</a></p>
+      <div class="path_box">
+        <p class="path_location">
+          <a href="">주문/취소 내역 조회</a>
+          <span class="select_arrow"></span>
+        </p>
+        <div class="path_location_box">
+          <ul>
+            <li><a href="">주문/취소 내역 조회</a></li>
+            <li><a href="">자주묻는 질문</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="orderL_section01">
+      <div class="orderL_inner_section01">
+        <h2>주문/취소 내역 조회</h2>
+      </div>
+    </section>
 
     <section class="orderL_section02">
-        <div class="orderL_inner_section02">
-            <div class="orderL_s02_top">
-                <div class="orderL_section02_left">
-                    <div class="orderL_section02_left_in">
-                        <p class="orderL_left">기간조회</p>
-                        <div class="orderL_right">
-                            <button type="button" class="period_btn week1">1주일</button>
-                            <button type="button" class="period_btn month1 period_btn_on">1개월</button>
-                            <button type="button" class="period_btn month3">3개월</button>
-                            <button type="button" class="period_btn month6">6개월</button>
-                            
-                            <select name="" id="" class="first_select_year">
-                                <option value="">2018년</option>
-                            </select>
-                            <select name="" id="" class="first_select_month">
-                                <option value="1">1월</option>
-                                <option value="2">2월</option>
-                                <option value="3">3월</option>
-                                <option value="4">4월</option>
-                                <option value="5">5월</option>
-                                <option value="6">6월</option>
-                                <option value="7">7월</option>
-                                <option value="8">8월</option>
-                                <option value="9">9월</option>
-                                <option value="10">10월</option>
-                                <option value="11">11월</option>
-                                <option value="12">12월</option>
-                            </select>
-                            <span class="bar">-</span>
-                            <select name="" id="" class="second_select_year">
-                                <option value="">2018년</option>
-                            </select>
-                            <select name="" id="" class="second_select_month">
-                                <option value="1">1월</option>
-                                <option value="2">2월</option>
-                                <option value="3">3월</option>
-                                <option value="4" selected>4월</option>
-                                <option value="5">5월</option>
-                                <option value="6">6월</option>
-                                <option value="7">7월</option>
-                                <option value="8">8월</option>
-                                <option value="9">9월</option>
-                                <option value="10">10월</option>
-                                <option value="11">11월</option>
-                                <option value="12">12월</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="orderL_section02_left_in">
-                        <p class="orderL_left">상품명 조회</p>
-                        <div class="orderL_right">
-                            <input type="text" placehoder="상품명을 입력하세요." />
-                        </div>
-                    </div>
-                </div>
-                <div class="orderL_section02_right">
-                    <button type="button" class="check_orderL_btn">조회하기</button>
-                </div>
+      <div class="orderL_inner_section02">
+        <div class="orderL_s02_top">
+          <div class="orderL_section02_left">
+            <div class="orderL_section02_left_in">
+              <p class="orderL_left">기간조회</p>
+              <div class="orderL_right">
+                <button type="button" class="period_btn week1">1주일</button>
+                <button type="button" class="period_btn month1 period_btn_on">
+                  1개월
+                </button>
+                <button type="button" class="period_btn month3">3개월</button>
+                <button type="button" class="period_btn month6">6개월</button>
+
+                <select name="" id="" class="first_select_year">
+                  <option value="">2018년</option>
+                </select>
+                <select name="" id="" class="first_select_month">
+                  <option value="1">1월</option>
+                  <option value="2">2월</option>
+                  <option value="3">3월</option>
+                  <option value="4">4월</option>
+                  <option value="5">5월</option>
+                  <option value="6">6월</option>
+                  <option value="7">7월</option>
+                  <option value="8">8월</option>
+                  <option value="9">9월</option>
+                  <option value="10">10월</option>
+                  <option value="11">11월</option>
+                  <option value="12">12월</option>
+                </select>
+                <span class="bar">-</span>
+                <select name="" id="" class="second_select_year">
+                  <option value="">2018년</option>
+                </select>
+                <select name="" id="" class="second_select_month">
+                  <option value="1">1월</option>
+                  <option value="2">2월</option>
+                  <option value="3">3월</option>
+                  <option value="4" selected>4월</option>
+                  <option value="5">5월</option>
+                  <option value="6">6월</option>
+                  <option value="7">7월</option>
+                  <option value="8">8월</option>
+                  <option value="9">9월</option>
+                  <option value="10">10월</option>
+                  <option value="11">11월</option>
+                  <option value="12">12월</option>
+                </select>
+              </div>
             </div>
-            
-            <div class="orderL_s02_bottom">
-                <p class="orderL_left">구분</p>
-                <div class="orderL_right">
-                    <label class="order_list_radio">전체
-                        <input type="radio" checked="checked" name="order_list_radio" class="orderL_all" value="orderAll">
-                        <span class="order_list_checkmark"></span>
-                    </label>
-                    <label class="order_list_radio">수령완료
-                        <input type="radio" name="order_list_radio" class="usage_extinction" value="receiveComplete" >
-                        <span class="order_list_checkmark"></span>
-                    </label>
-                    <label class="order_list_radio">주문취소
-                        <input type="radio" checked="checked" name="order_list_radio" class="orderL_cancel" value="orderCancel">
-                        <span class="order_list_checkmark"></span>
-                    </label>
-                    <label class="order_list_radio">교환
-                        <input type="radio" name="order_list_radio" class="orderL_exchange" value="orderExchange" >
-                        <span class="order_list_checkmark"></span>
-                    </label>
-                    <label class="order_list_radio">반품
-                        <input type="radio" name="order_list_radio" class="orderL_return" value="orderReturn" >
-                        <span class="order_list_checkmark"></span>
-                    </label>
-                </div>                
+            <div class="orderL_section02_left_in">
+              <p class="orderL_left">상품명 조회</p>
+              <div class="orderL_right">
+                <input type="text" placehoder="상품명을 입력하세요." />
+              </div>
             </div>
+          </div>
+          <div class="orderL_section02_right">
+            <button type="button" class="check_orderL_btn">조회하기</button>
+          </div>
         </div>
+
+        <div class="orderL_s02_bottom">
+          <p class="orderL_left">구분</p>
+          <div class="orderL_right">
+            <label class="order_list_radio">
+              전체
+              <input
+                type="radio"
+                checked="checked"
+                name="order_list_radio"
+                class="orderL_all"
+                value="orderAll"
+              />
+              <span class="order_list_checkmark"></span>
+            </label>
+            <label class="order_list_radio">
+              수령완료
+              <input
+                type="radio"
+                name="order_list_radio"
+                class="usage_extinction"
+                value="receiveComplete"
+              />
+              <span class="order_list_checkmark"></span>
+            </label>
+            <label class="order_list_radio">
+              주문취소
+              <input
+                type="radio"
+                checked="checked"
+                name="order_list_radio"
+                class="orderL_cancel"
+                value="orderCancel"
+              />
+              <span class="order_list_checkmark"></span>
+            </label>
+            <label class="order_list_radio">
+              교환
+              <input
+                type="radio"
+                name="order_list_radio"
+                class="orderL_exchange"
+                value="orderExchange"
+              />
+              <span class="order_list_checkmark"></span>
+            </label>
+            <label class="order_list_radio">
+              반품
+              <input
+                type="radio"
+                name="order_list_radio"
+                class="orderL_return"
+                value="orderReturn"
+              />
+              <span class="order_list_checkmark"></span>
+            </label>
+          </div>
+        </div>
+      </div>
     </section>
-    
+
     <section class="orderL_section03">
-        <table class="orderL_table">
-            <colgroup>
-                <col style="width:148px;">
-                <col style="width:484px;">
-                <col style="width:80px;">
-                <col style="width:124px;">
-                <col style="width:124px;">
-            </colgroup>
-            <tr class="orderL_table_thead">
-                <th>주문번호</th>
-                <th>상품정보</th>
-                <th>수량</th>
-                <th>주문금액</th>
-                <th>주문상태</th>
-            </tr>
-            <tr>
-                <td class="orderL_number">
-                    <p><b>1234567890</b></p>
-                    <p>(2018.05.03)</p>
-                    <button type="button" class="payment_info_btn">결제정보 보기</button>
+      <table class="orderL_table">
+        <colgroup>
+          <col style="width: 148px" />
+          <col style="width: 484px" />
+          <col style="width: 80px" />
+          <col style="width: 124px" />
+          <col style="width: 124px" />
+        </colgroup>
+        <tr class="orderL_table_thead">
+          <th>주문번호</th>
+          <th>상품정보</th>
+          <th>수량</th>
+          <th>주문금액</th>
+          <th>주문상태</th>
+        </tr>
+        <tr>
+          <td class="orderL_number">
+            <p><b>1234567890</b></p>
+            <p>(2018.05.03)</p>
+            <button type="button" class="payment_info_btn">
+              결제정보 보기
+            </button>
+          </td>
+          <td colspan="2" class="orderL_product_info">
+            <table class="orderL_sub_table">
+              <colgroup>
+                <col style="width: 484px" />
+                <col style="width: 80px" />
+              </colgroup>
+              <tr>
+                <td>
+                  <img src="asset/img/cart_01.jpg" class="cart_img" alt="" />
+                  <p>
+                    <span class="book_name">파피용</span>
+                    <span class="book_explain">
+                      베르나르 베르베르 지음 · 열린책들 · 2013년 5월 30일 출간
+                    </span>
+                  </p>
                 </td>
-                <td colspan="2" class="orderL_product_info">
-                    <table class="orderL_sub_table">
-                        <colgroup>
-                            <col style="width:484px;">
-                            <col style="width:80px;">
-                        </colgroup>
-                        <tr>
-                            <td>
-                                <img src="asset/img/cart_01.jpg" class="cart_img" alt="" />
-                                <p>
-                                    <span class="book_name">파피용</span>
-                                    <span class="book_explain">베르나르 베르베르 지음 · 열린책들 · 2013년 5월 30일 출간</span>
-                                </p>
-                            </td>
-                            <td class="orderL_quantity">2</td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <img src="asset/img/cart_02.jpg" class="cart_img" alt="" />
-                                <p>
-                                    <span class="book_name">워너원 포토에세이 : 우리 기억 잃어버리지 않게</span>
-                                    <span class="book_explain">CJ E&M 지음 · 아르테팝(artePOP) · 2018년 04월 22일 출간</span>
-                                </p>
-                            </td>
-                            <td class="orderL_quantity">1</td>
-                        </tr>
-                    </table>
+                <td class="orderL_quantity">2</td>
+              </tr>
+              <tr>
+                <td>
+                  <img src="asset/img/cart_02.jpg" class="cart_img" alt="" />
+                  <p>
+                    <span class="book_name">
+                      워너원 포토에세이 : 우리 기억 잃어버리지 않게
+                    </span>
+                    <span class="book_explain">
+                      CJ E&M 지음 · 아르테팝(artePOP) · 2018년 04월 22일 출간
+                    </span>
+                  </p>
                 </td>
-                <td class="orderL_pay">
-                    <p><span>53,640</span>원</p>
+                <td class="orderL_quantity">1</td>
+              </tr>
+            </table>
+          </td>
+          <td class="orderL_pay">
+            <p>
+              <span>53,640</span>
+              원
+            </p>
+          </td>
+          <td class="orderL_status">
+            <p>주문취소</p>
+            <!-- 취소완료 / 상품준비중 / 반품신청 / 반품완료 / 수령완료 -->
+          </td>
+        </tr>
+        <tr>
+          <td class="orderL_number">
+            <p><b>1234567890</b></p>
+            <p>(2018.05.03)</p>
+            <button type="button" class="payment_info_btn">
+              결제정보 보기
+            </button>
+          </td>
+          <td colspan="2" class="orderL_product_info">
+            <table class="orderL_sub_table">
+              <colgroup>
+                <col style="width: 484px" />
+                <col style="width: 80px" />
+              </colgroup>
+              <tr>
+                <td>
+                  <img src="asset/img/cart_01.jpg" class="cart_img" alt="" />
+                  <p>
+                    <span class="book_name">나는 왜 저인간에게 휘둘릴까?</span>
+                    <span class="book_explain">
+                      베르나르 베르베르 지음 · 열린책들 · 2013년 5월 30일 출간
+                    </span>
+                  </p>
                 </td>
-                <td class="orderL_status">
-                    <p>주문취소</p>
-                    <!-- 취소완료 / 상품준비중 / 반품신청 / 반품완료 / 수령완료 -->
-                </td>
-            </tr>
-            <tr>
-                <td class="orderL_number">
-                    <p><b>1234567890</b></p>
-                    <p>(2018.05.03)</p>
-                    <button type="button" class="payment_info_btn">결제정보 보기</button>
-                </td>
-                <td colspan="2" class="orderL_product_info">
-                    <table class="orderL_sub_table">
-                        <colgroup>
-                            <col style="width:484px;">
-                            <col style="width:80px;">
-                        </colgroup>
-                        <tr>
-                            <td>
-                                <img src="asset/img/cart_01.jpg" class="cart_img" alt="" />
-                                <p>
-                                    <span class="book_name">나는 왜 저인간에게 휘둘릴까?</span>
-                                    <span class="book_explain">베르나르 베르베르 지음 · 열린책들 · 2013년 5월 30일 출간</span>
-                                </p>
-                            </td>
-                            <td class="orderL_quantity">1</td>
-                        </tr>
-                    </table>
-                </td>
-                <td class="orderL_pay">
-                    <p><span>11,700</span>원</p>
-                </td>
-                <td class="orderL_status">
-                    <p>수령완료</p>
-                    <!-- 취소완료 / 상품준비중 / 반품신청 / 반품완료 / 수령완료 -->
-                </td>
-            </tr>
-        </table>   
+                <td class="orderL_quantity">1</td>
+              </tr>
+            </table>
+          </td>
+          <td class="orderL_pay">
+            <p>
+              <span>11,700</span>
+              원
+            </p>
+          </td>
+          <td class="orderL_status">
+            <p>수령완료</p>
+            <!-- 취소완료 / 상품준비중 / 반품신청 / 반품완료 / 수령완료 -->
+          </td>
+        </tr>
+      </table>
     </section>
-    
+
     <div class="pagination-list">
-        <div class="pagination-div">
-            <ul>
-                <li><a href="" class="paging_first"></a></li>
-                <li><a href="" class="paging_prev"></a></li>
-                <li><a href="" class="paging_num">1</a></li>
-                <li><a href="" class="paging_num">2</a></li>
-                <li><a href="" class="paging_num">3</a></li>
-                <!--<li><a href="" class="paging_num">4</a></li>
+      <div class="pagination-div">
+        <ul>
+          <li><a href="" class="paging_first"></a></li>
+          <li><a href="" class="paging_prev"></a></li>
+          <li><a href="" class="paging_num">1</a></li>
+          <li><a href="" class="paging_num">2</a></li>
+          <li><a href="" class="paging_num">3</a></li>
+          <!--<li><a href="" class="paging_num">4</a></li>
                 <li><a href="" class="paging_num">5</a></li>
                 <li><a href="" class="paging_num">6</a></li>
                 <li><a href="" class="paging_num">7</a></li>
                 <li><a href="" class="paging_num">8</a></li>
                 <li><a href="" class="paging_num">9</a></li>
                 <li><a href="" class="paging_num">10</a></li>-->
-                <li><a href="" class="paging_next"></a></li>
-                <li><a href="" class="paging_last"></a></li>
-            </ul>
-        </div>    
+          <li><a href="" class="paging_next"></a></li>
+          <li><a href="" class="paging_last"></a></li>
+        </ul>
+      </div>
     </div>
-    
+
     <div class="orderL_layer">
-        <div class="mask"></div>
-        <div class="odl_payment_info_layer">
-            <div class="odl_layer_inner">
-                <div class="odl_sub_header">
-                    <p>주문번호 <span class="red-color">1234567890</span></p>
-                </div>
-                <div class="odl_header">
-                    <h3>결제정보</h3>
-                </div>
-                <div class="odl_section">
-                    <table>
-                        <colgroup>
-                            <col style="width:138px;">
-                            <col style="width:198px;">
-                        </colgroup>
-                        <tr>
-                            <td>주문일시</td>
-                            <td>
-                                2018.05.03 10:36:25
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>주문금액</td>
-                            <td>
-                                53,640 원
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>휘게북스 캐시</td>
-                            <td>
-                                2,000 캐시
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>휘게북스 포인트</td>
-                            <td>
-                                0 P 사용
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>최종 결제금액</td>
-                            <td>
-                                51,640 원
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>결제 수단</td>
-                            <td>
-                                신용카드 (법인)
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="odl_btn_box">
-                    <button type="button" class="odl_payment_info_close layer_close_btn">닫기</button>  
-                </div>
-            </div>
-        </div>  
+      <div class="mask"></div>
+      <div class="odl_payment_info_layer">
+        <div class="odl_layer_inner">
+          <div class="odl_sub_header">
+            <p>
+              주문번호
+              <span class="red-color">1234567890</span>
+            </p>
+          </div>
+          <div class="odl_header">
+            <h3>결제정보</h3>
+          </div>
+          <div class="odl_section">
+            <table>
+              <colgroup>
+                <col style="width: 138px" />
+                <col style="width: 198px" />
+              </colgroup>
+              <tr>
+                <td>주문일시</td>
+                <td>2018.05.03 10:36:25</td>
+              </tr>
+              <tr>
+                <td>주문금액</td>
+                <td>53,640 원</td>
+              </tr>
+              <tr>
+                <td>휘게북스 캐시</td>
+                <td>2,000 캐시</td>
+              </tr>
+              <tr>
+                <td>휘게북스 포인트</td>
+                <td>0 P 사용</td>
+              </tr>
+              <tr>
+                <td>최종 결제금액</td>
+                <td>51,640 원</td>
+              </tr>
+              <tr>
+                <td>결제 수단</td>
+                <td>신용카드 (법인)</td>
+              </tr>
+            </table>
+          </div>
+          <div class="odl_btn_box">
+            <button
+              type="button"
+              class="odl_payment_info_close layer_close_btn"
+            >
+              닫기
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-	
-    <?PHP
-        require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-    ?>
-</body>
+
+    <footer>
+      <div class="footer_terms">
+        <div class="footer_terms_box">
+          <ul class="terms_box">
+            <li><a href="javascript:void()">이용약관</a></li>
+            <li><a href="javascript:void()">개인정보취급방침</a></li>
+            <li><a href="javascript:void()">이메일무단수집거부</a></li>
+          </ul>
+          <button class="top_btn">TOP</button>
+        </div>
+      </div>
+      <div class="inner_footer">
+        <img class="footer_logo" src="asset/img/hygge_bottom.png" alt="휘게" />
+        <div class="footer">
+          <ul>
+            <li class="nbg_bold">휘게문고</li>
+            <li>대표 김호준</li>
+          </ul>
+          <ul>
+            <li>충청북도 청주시 상당구 상당로 66 나보나스퀘어 3층</li>
+            <li>전화번호 043-259-2600</li>
+            <li>
+              <a href="mailto:khi1032@gmail.com">이메일 khi1032@gmail.com</a>
+            </li>
+          </ul>
+          <ul>
+            <li>사업자 등록번호 789-81-00247</li>
+            <li>통신판매업 신고번호 제2018-충북청주-1111호</li>
+            <li>
+              <a
+                class="business_information"
+                href="http://www.ftc.go.kr/info/bizinfo/communicationList.jsp"
+              >
+                사업자 정보확인 &#11208;
+              </a>
+            </li>
+          </ul>
+          <p>개인정보 관리 책임자 홍길동</p>
+          <p class="copyright">&copy;HYGGE books All right Reserved.</p>
+        </div>
+        <div class="familysite">
+          <span class="family_item">FAMILY SITE</span>
+          <ul>
+            <li>FAMILY SITE</li>
+            <li>
+              <a href="http://www.navona.co.kr/" target="_blank">
+                나보나 스퀘어
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

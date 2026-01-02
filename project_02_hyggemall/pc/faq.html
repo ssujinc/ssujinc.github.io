@@ -1,634 +1,1354 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head>
-    <?PHP
-        define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_02_hyggemall/pc/asset/inc/' ) ;           
-        require_once ( BASIC_INCLUDE . 'head.html' ) ;
-    ?>  
-    <title>FAQ</title>    
-</head>
-<body>
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'header.html' ) ;
-    ?>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="" />
+    <meta name="Author" content="최수진" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <link rel="stylesheet" type="text/css" href="asset/css/base.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/font.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/common.css" />
+    <script type="text/javascript" src="asset/js/jquery-2.2.3.min.js"></script>
+    <script type="text/javascript" src="asset/js/common.js"></script>
+    <script type="text/javascript" src="asset/js/layerPopup.js"></script>
 
-	<section class="path">
-	    <p class="path_home">홈</p>    
-	    <p class="no_path_box"><a href="">고객센터</a></p>
-	    <div class="path_box">
-            <p class="path_location">
-                <a href="javascript:void()">자주묻는 질문</a>
-                <span class="select_arrow"></span>
-            </p>
-            <div class="path_location_box">
-                <ul>
-                    <li><a href="notice.html">공지사항</a></li>
-                    <li><a href="faq.html">자주묻는 질문</a></li>
-                </ul>
-            </div>
-	    </div>
-	</section>
-	<section class="faq_section01">
-        <div class="faq_inner_section01">
-            <h2>자주묻는 질문 FAQ</h2>
+    <!-- index -->
+    <link rel="stylesheet" type="text/css" href="asset/css/index.css" />
+    <script type="text/javascript" src="asset/js/index.js"></script>
+
+    <!-- join/join_completer -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/join.css" />
+
+    <!-- bestseller -->
+    <link rel="stylesheet" type="text/css" href="asset/css/bestseller.css" />
+
+    <!-- event -->
+    <link rel="stylesheet" type="text/css" href="asset/css/event.css" />
+
+    <!-- memverInfo -->
+    <link rel="stylesheet" type="text/css" href="asset/css/memberInfo.css" />
+
+    <!-- login -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/login.css" />
+    <!-- find -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/find.css" />
+
+    <!-- newbook -->
+    <link rel="stylesheet" type="text/css" href="asset/css/newbook.css" />
+
+    <!-- search -->
+    <link rel="stylesheet" type="text/css" href="asset/css/search.css" />
+
+    <!-- detail -->
+    <link rel="stylesheet" type="text/css" href="asset/css/detail.css" />
+    <script type="text/javascript" src="asset/js/detail.js"></script>
+
+    <!-- faq -->
+    <link rel="stylesheet" type="text/css" href="asset/css/faq.css" />
+    <!-- notice -->
+    <link rel="stylesheet" type="text/css" href="asset/css/notice.css" />
+
+    <!-- cart -->
+    <link rel="stylesheet" type="text/css" href="asset/css/cart.css" />
+
+    <!-- order -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order.css" />
+    <!-- order_complete -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="asset/css/order_complete.css"
+    />
+    <!-- order_list -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order_list.css" />
+
+    <title>FAQ</title>
+  </head>
+  <body>
+    <header>
+      <div class="top_menu">
+        <div class="inner_topmenu">
+          <ul class="top_category">
+            <li class="category_on">북스토어</li>
+            <!--                    <li><a href="">북스토어</a></li>-->
+            <li>
+              <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+            </li>
+          </ul>
+          <div class="top_right">
+            <button class="join_btn" onclick="location.href='join.html'">
+              회원가입
+            </button>
+            <!--                <button class="bookmark" onclick="bookmark()">즐겨찾기 추가</button>-->
+            <a
+              href="https://www.instagram.com/explore/tags/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_instagram.png" alt="휘게 인스타그램" />
+            </a>
+            <a
+              href="https://www.facebook.com/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0-1950093218647609/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_facebook.png" alt="휘게 페이스북" />
+            </a>
+            <a href="https://pf.kakao.com/_xfdxgxkxl" target="_blank">
+              <img src="asset/img/sns_kakaoplus.png" alt="휘게 카카오플러스" />
+            </a>
+          </div>
         </div>
-	</section>
+      </div>
+      <div class="inner_header">
+        <div class="header">
+          <h1>
+            <a href="index.html">
+              <img src="asset/img/hygge_top.png" alt="휘게 북스토어" />
+            </a>
+          </h1>
+          <div class="search_box">
+            <div class="select_box">
+              <span class="search_item">통합검색</span>
+              <ul>
+                <li>통합검색</li>
+                <li>국내도서</li>
+                <li>해외도서</li>
+                <li>웹소설</li>
+                <li>팬시몰</li>
+              </ul>
+            </div>
+            <span class="vertical_line"></span>
+            <input
+              type="text"
+              class="search_text"
+              placeholder="검색어를 입력해주세요."
+            />
+            <input
+              type="button"
+              class="search_btn"
+              onclick="location.href='search.html'"
+            />
+          </div>
+          <div class="personal">
+            <button
+              class="login_btn personal_btn"
+              onclick="location.href='login.html'"
+            >
+              <span class="yellow-bg login_state">OFF</span>
+            </button>
+            <button
+              class="basket_btn personal_btn"
+              onclick="location.href='cart.html'"
+            >
+              <span class="yellow-bg basket_state">0</span>
+            </button>
+            <button
+              class="package_btn personal_btn"
+              onclick="location.href='order_list.html'"
+            >
+              <span class="yellow-bg package_state">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="gnb">
+        <div class="gnb_inner">
+          <div class="allcategory_box">
+            <button class="allcategory">
+              전체카테고리
+              <!--
+                    <img  name="img/fullMenu_close.png"  src="asset/img/fullMenu.png" alt="전체카테고리">
+                    <span>전체카테고리</span>
+                    -->
+            </button>
+            <ul class="allcategory_depth1">
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">국내도서</a>
+                <div class="allcategory_depth2" style="width: 544px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">가정/육아</a></li>
+                    <li><a href="">건강</a></li>
+                    <li><a href="">여행</a></li>
+                    <li><a href="">요리</a></li>
+                    <li><a href="">취미/실용/스포츠</a></li>
+                    <li><a href="">잡지</a></li>
+                    <li><a href="">만화</a></li>
+                    <li><a href="">한국소개도서</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">해외도서</a>
+                <div class="allcategory_depth2" style="width: 364px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">웹소설</a>
+                <div class="allcategory_depth2" style="width: 184px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+              </li>
+            </ul>
+          </div>
+          <ul class="gnb_ul">
+            <li><a href="newbook.html">새로 나온 책</a></li>
+            <li><a href="bestseller.html">베스트셀러</a></li>
+            <li><a href="javascript:void()">국내도서</a></li>
+            <li><a href="javascript:void()">해외도서</a></li>
+            <li><a href="javascript:void()">웹소설</a></li>
+          </ul>
+          <a href="event.html" class="event_gnb red-color">이벤트</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="path">
+      <p class="path_home">홈</p>
+      <p class="no_path_box"><a href="">고객센터</a></p>
+      <div class="path_box">
+        <p class="path_location">
+          <a href="javascript:void()">자주묻는 질문</a>
+          <span class="select_arrow"></span>
+        </p>
+        <div class="path_location_box">
+          <ul>
+            <li><a href="notice.html">공지사항</a></li>
+            <li><a href="faq.html">자주묻는 질문</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="faq_section01">
+      <div class="faq_inner_section01">
+        <h2>자주묻는 질문 FAQ</h2>
+      </div>
+    </section>
 
     <section class="faq_section02">
-        <ul class="tab tab_faq">
-            <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 0)"><a>회원</a></li>
-            <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 1)"><a>상품</a></li>
-            <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 2)"><a>주문/결제</a></li>
-            <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 3)"><a>취소/교환/반품/환불</a></li>
-            <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 4)"><a>포인트/캐시</a></li>
-            <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 5)"><a>시스템장애</a></li>
-        </ul>
-        
-        <div id="faq_member" class="faq_tabcontent tabcnt_faq0">
-            <div class="faq_inner_section">
-                <ol>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li> 
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                </ol> 
-            </div>
+      <ul class="tab tab_faq">
+        <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 0)">
+          <a>회원</a>
+        </li>
+        <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 1)">
+          <a>상품</a>
+        </li>
+        <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 2)">
+          <a>주문/결제</a>
+        </li>
+        <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 3)">
+          <a>취소/교환/반품/환불</a>
+        </li>
+        <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 4)">
+          <a>포인트/캐시</a>
+        </li>
+        <li class="tab_btn faq_tab_btn" onclick="tabover('faq', 5)">
+          <a>시스템장애</a>
+        </li>
+      </ul>
+
+      <div id="faq_member" class="faq_tabcontent tabcnt_faq0">
+        <div class="faq_inner_section">
+          <ol>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+          </ol>
         </div>
-        
-        <div id="faq_product" class="faq_tabcontent tabcnt_faq1">
-            <div class="faq_inner_section">
-                <ol>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>   
-                </ol> 
-            </div>
+      </div>
+
+      <div id="faq_product" class="faq_tabcontent tabcnt_faq1">
+        <div class="faq_inner_section">
+          <ol>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+          </ol>
         </div>
-        
-        <div id="faq_order" class="faq_tabcontent tabcnt_faq2">
-            <div class="faq_inner_section">
-                <ol>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">1법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">2해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                </ol> 
-            </div>
+      </div>
+
+      <div id="faq_order" class="faq_tabcontent tabcnt_faq2">
+        <div class="faq_inner_section">
+          <ol>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">1법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  2해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+          </ol>
         </div>
-        
-        <div id="faq_cancel" class="faq_tabcontent tabcnt_faq3">
-            <div class="faq_inner_section">
-                <ol>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">3법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">2해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">4회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                </ol> 
-            </div>
+      </div>
+
+      <div id="faq_cancel" class="faq_tabcontent tabcnt_faq3">
+        <div class="faq_inner_section">
+          <ol>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">3법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  2해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">4회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+          </ol>
         </div>
-        
-        <div id="faq_point" class="faq_tabcontent tabcnt_faq4">
-            <div class="faq_inner_section">
-                <ol>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">4법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">3해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">1회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                </ol> 
-            </div>
+      </div>
+
+      <div id="faq_point" class="faq_tabcontent tabcnt_faq4">
+        <div class="faq_inner_section">
+          <ol>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">4법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  3해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">1회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+          </ol>
         </div>
-        
-        <div id="faq_system" class="faq_tabcontent tabcnt_faq5">
-            <div class="faq_inner_section">
-                <ol>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">5법인으로 회원가입을 할 수 있나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            안녕하세요?<br>
-                            인터넷 서점 '휘게북스'입니다.<br><br>
-                            고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자<br>
-                            사이트 리뉴얼 작업을 진행합니다.<br>
-                            아래 작업 시간 중 서비스 이용이 중단될 예정입니다.<br><br>
-                            * 작업일정<br>
-                            - 작업일시 : 5월 6일(수) 19시 ~ 24시<br>
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">6회원탈퇴는 어디서 하나요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검<br><br>
-                            * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.<br>
-                            - 중지일시 : 2015.05.06(주) 19시<br>
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                    <li>
-                        <ul>
-                            <li class="width124">Q</li>
-                            <li class="width836">해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이 가능한가요?</li>
-                        </ul>
-                        <p class="faq_box">
-                            <span class="faq_a">A.</span>
-                            <span class="faq_txt">
-                            - 재개일시 : 서비스가 준비되면 별도 공지<br><br><br>
-                            이용에 불편을 드리게 되어 대단히 죄송합니다.<br>
-                            효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록 <br>
-                            최선을 다하겠습니다.<br>
-                            감사합니다.	<br><br><br>
-                            (주)휘게북스 임직원 일동
-                            </span>
-                        </p>
-                    </li>
-                </ol> 
-            </div>
+      </div>
+
+      <div id="faq_system" class="faq_tabcontent tabcnt_faq5">
+        <div class="faq_inner_section">
+          <ol>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">5법인으로 회원가입을 할 수 있나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  안녕하세요?
+                  <br />
+                  인터넷 서점 '휘게북스'입니다.
+                  <br />
+                  <br />
+                  고객님들께 보다 나은 쇼핑 환경을 제공해 드리고자
+                  <br />
+                  사이트 리뉴얼 작업을 진행합니다.
+                  <br />
+                  아래 작업 시간 중 서비스 이용이 중단될 예정입니다.
+                  <br />
+                  <br />
+                  * 작업일정
+                  <br />
+                  - 작업일시 : 5월 6일(수) 19시 ~ 24시
+                  <br />
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">6회원탈퇴는 어디서 하나요?</li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 작업내용 : 휘게북스 사이트 리뉴얼 및 시스템 점검
+                  <br />
+                  <br />
+                  * 사이트 개편에 따라 모바일 앱 서비스가 중지됩니다.
+                  <br />
+                  - 중지일시 : 2015.05.06(주) 19시
+                  <br />
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+            <li>
+              <ul>
+                <li class="width124">Q</li>
+                <li class="width836">
+                  해외거주자 혹은 주민등록번호가 없는 사람도 회원가입이
+                  가능한가요?
+                </li>
+              </ul>
+              <p class="faq_box">
+                <span class="faq_a">A.</span>
+                <span class="faq_txt">
+                  - 재개일시 : 서비스가 준비되면 별도 공지
+                  <br />
+                  <br />
+                  <br />
+                  이용에 불편을 드리게 되어 대단히 죄송합니다.
+                  <br />
+                  효율적인 작업으로 예정시간 보다 빨리 마무리 될 수 있도록
+                  <br />
+                  최선을 다하겠습니다.
+                  <br />
+                  감사합니다.
+                  <br />
+                  <br />
+                  <br />
+                  (주)휘게북스 임직원 일동
+                </span>
+              </p>
+            </li>
+          </ol>
         </div>
-        
+      </div>
     </section>
-					
-    <?PHP
-        require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-    ?>
-</body>
+
+    <footer>
+      <div class="footer_terms">
+        <div class="footer_terms_box">
+          <ul class="terms_box">
+            <li><a href="javascript:void()">이용약관</a></li>
+            <li><a href="javascript:void()">개인정보취급방침</a></li>
+            <li><a href="javascript:void()">이메일무단수집거부</a></li>
+          </ul>
+          <button class="top_btn">TOP</button>
+        </div>
+      </div>
+      <div class="inner_footer">
+        <img class="footer_logo" src="asset/img/hygge_bottom.png" alt="휘게" />
+        <div class="footer">
+          <ul>
+            <li class="nbg_bold">휘게문고</li>
+            <li>대표 김호준</li>
+          </ul>
+          <ul>
+            <li>충청북도 청주시 상당구 상당로 66 나보나스퀘어 3층</li>
+            <li>전화번호 043-259-2600</li>
+            <li>
+              <a href="mailto:khi1032@gmail.com">이메일 khi1032@gmail.com</a>
+            </li>
+          </ul>
+          <ul>
+            <li>사업자 등록번호 789-81-00247</li>
+            <li>통신판매업 신고번호 제2018-충북청주-1111호</li>
+            <li>
+              <a
+                class="business_information"
+                href="http://www.ftc.go.kr/info/bizinfo/communicationList.jsp"
+              >
+                사업자 정보확인 &#11208;
+              </a>
+            </li>
+          </ul>
+          <p>개인정보 관리 책임자 홍길동</p>
+          <p class="copyright">&copy;HYGGE books All right Reserved.</p>
+        </div>
+        <div class="familysite">
+          <span class="family_item">FAMILY SITE</span>
+          <ul>
+            <li>FAMILY SITE</li>
+            <li>
+              <a href="http://www.navona.co.kr/" target="_blank">
+                나보나 스퀘어
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

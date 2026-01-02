@@ -1,66 +1,390 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-    <?PHP
-        define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_02_hyggemall/pc/asset/inc/' ) ;           
-        require_once ( BASIC_INCLUDE . 'head.html' ) ;
-    ?>  
-  <title>Event View</title>    
-</head>
-<body>
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'header.html' ) ;
-    ?>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="" />
+    <meta name="Author" content="최수진" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <link rel="stylesheet" type="text/css" href="asset/css/base.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/font.css" />
+    <link rel="stylesheet" type="text/css" href="asset/css/common.css" />
+    <script type="text/javascript" src="asset/js/jquery-2.2.3.min.js"></script>
+    <script type="text/javascript" src="asset/js/common.js"></script>
+    <script type="text/javascript" src="asset/js/layerPopup.js"></script>
 
-	<section class="path">
-	    <p class="path_home">홈</p>    
-	    <p class="no_path_box"><a href="">이벤트</a></p>
-	</section>
-	<section class="eventV_section01">
-        <div class="eventV_inner_section01">
-            <h2><span class="red-color">HYGGE BOOKS</span> 이벤트</h2>
+    <!-- index -->
+    <link rel="stylesheet" type="text/css" href="asset/css/index.css" />
+    <script type="text/javascript" src="asset/js/index.js"></script>
+
+    <!-- join/join_completer -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/join.css" />
+
+    <!-- bestseller -->
+    <link rel="stylesheet" type="text/css" href="asset/css/bestseller.css" />
+
+    <!-- event -->
+    <link rel="stylesheet" type="text/css" href="asset/css/event.css" />
+
+    <!-- memverInfo -->
+    <link rel="stylesheet" type="text/css" href="asset/css/memberInfo.css" />
+
+    <!-- login -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/login.css" />
+    <!-- find -->
+    <link rel="stylesheet" type="text/css" href="asset/css/member/find.css" />
+
+    <!-- newbook -->
+    <link rel="stylesheet" type="text/css" href="asset/css/newbook.css" />
+
+    <!-- search -->
+    <link rel="stylesheet" type="text/css" href="asset/css/search.css" />
+
+    <!-- detail -->
+    <link rel="stylesheet" type="text/css" href="asset/css/detail.css" />
+    <script type="text/javascript" src="asset/js/detail.js"></script>
+
+    <!-- faq -->
+    <link rel="stylesheet" type="text/css" href="asset/css/faq.css" />
+    <!-- notice -->
+    <link rel="stylesheet" type="text/css" href="asset/css/notice.css" />
+
+    <!-- cart -->
+    <link rel="stylesheet" type="text/css" href="asset/css/cart.css" />
+
+    <!-- order -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order.css" />
+    <!-- order_complete -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="asset/css/order_complete.css"
+    />
+    <!-- order_list -->
+    <link rel="stylesheet" type="text/css" href="asset/css/order_list.css" />
+
+    <title>Event View</title>
+  </head>
+  <body>
+    <header>
+      <div class="top_menu">
+        <div class="inner_topmenu">
+          <ul class="top_category">
+            <li class="category_on">북스토어</li>
+            <!--                    <li><a href="">북스토어</a></li>-->
+            <li>
+              <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+            </li>
+          </ul>
+          <div class="top_right">
+            <button class="join_btn" onclick="location.href='join.html'">
+              회원가입
+            </button>
+            <!--                <button class="bookmark" onclick="bookmark()">즐겨찾기 추가</button>-->
+            <a
+              href="https://www.instagram.com/explore/tags/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_instagram.png" alt="휘게 인스타그램" />
+            </a>
+            <a
+              href="https://www.facebook.com/%ED%9C%98%EA%B2%8C%EB%AC%B8%EA%B3%A0-1950093218647609/"
+              target="_blank"
+            >
+              <img src="asset/img/sns_facebook.png" alt="휘게 페이스북" />
+            </a>
+            <a href="https://pf.kakao.com/_xfdxgxkxl" target="_blank">
+              <img src="asset/img/sns_kakaoplus.png" alt="휘게 카카오플러스" />
+            </a>
+          </div>
         </div>
-	</section>
-	<section class="eventV_section02">
-	    <div class="eventV_inner_section02">
-            <ul class="tab tab_eventV">
-	            <li class="tab_btn eventV_tab_btn" onclick="tabover('eventV', 0)"><a href="javascript:void()">진행중 이벤트</a></li>
-	            <li class="tab_btn eventV_tab_btn" onclick="tabover('eventV', 1)"><a href="javascript:void()">종료된 이벤트</a></li>
-	        </ul>
-	       
-	        <div id="ongoing" class="eventV_tabcontent tabcnt_eventV0">
-                <div class="eventV_title_box">
-                    <p class="eventV_title">
-                        <span class="eventV_title_txt eventV_left">제목</span>
-                        <span class="eventV_title_txt eventV_right">휘게 포인트 1만점 100% 증정</span>
-                    </p>
-                    <p>
-                        <span class="eventV_left">기간</span>
-                        <span class="eventV_right">2018.04.01 - 2018.04.30</span>
-                    </p>
-                </div>
-                <div class="eventV_img">
-                    <img src="asset/img/event_view.jpg" alt="" />
-                </div>
-                <div class="eventV_list_box">
-                    <p>
-                        <span class="eventV_left">이전글</span>
-                        <span class="eventV_right">뮤지컬 맨오브라만차 초대권 증정 이벤트</span>
-                    </p>
-                    <p>
-                        <span class="eventV_left">다음글</span>
-                        <span class="eventV_right">세계명작극장展 초대 이벤트</span>
-                    </p>
-                </div>
-                <button type="button" class="eventV_go_list_btn" onclick="location.href='event.html'">목록</button>
-            </div>     
-            <div id="exiting" class="eventV_tabcontent tabcnt_eventV1">
+      </div>
+      <div class="inner_header">
+        <div class="header">
+          <h1>
+            <a href="index.html">
+              <img src="asset/img/hygge_top.png" alt="휘게 북스토어" />
+            </a>
+          </h1>
+          <div class="search_box">
+            <div class="select_box">
+              <span class="search_item">통합검색</span>
+              <ul>
+                <li>통합검색</li>
+                <li>국내도서</li>
+                <li>해외도서</li>
+                <li>웹소설</li>
+                <li>팬시몰</li>
+              </ul>
             </div>
-	    </div>
-	</section>
-	
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-    ?>
-</body>
+            <span class="vertical_line"></span>
+            <input
+              type="text"
+              class="search_text"
+              placeholder="검색어를 입력해주세요."
+            />
+            <input
+              type="button"
+              class="search_btn"
+              onclick="location.href='search.html'"
+            />
+          </div>
+          <div class="personal">
+            <button
+              class="login_btn personal_btn"
+              onclick="location.href='login.html'"
+            >
+              <span class="yellow-bg login_state">OFF</span>
+            </button>
+            <button
+              class="basket_btn personal_btn"
+              onclick="location.href='cart.html'"
+            >
+              <span class="yellow-bg basket_state">0</span>
+            </button>
+            <button
+              class="package_btn personal_btn"
+              onclick="location.href='order_list.html'"
+            >
+              <span class="yellow-bg package_state">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="gnb">
+        <div class="gnb_inner">
+          <div class="allcategory_box">
+            <button class="allcategory">
+              전체카테고리
+              <!--
+                    <img  name="img/fullMenu_close.png"  src="asset/img/fullMenu.png" alt="전체카테고리">
+                    <span>전체카테고리</span>
+                    -->
+            </button>
+            <ul class="allcategory_depth1">
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">국내도서</a>
+                <div class="allcategory_depth2" style="width: 544px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">가정/육아</a></li>
+                    <li><a href="">건강</a></li>
+                    <li><a href="">여행</a></li>
+                    <li><a href="">요리</a></li>
+                    <li><a href="">취미/실용/스포츠</a></li>
+                    <li><a href="">잡지</a></li>
+                    <li><a href="">만화</a></li>
+                    <li><a href="">한국소개도서</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">해외도서</a>
+                <div class="allcategory_depth2" style="width: 364px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="">유아(0세~7세)</a></li>
+                    <li><a href="">어린이(초등)</a></li>
+                    <li><a href="">어린이전집</a></li>
+                    <li><a href="">어린이영어</a></li>
+                    <li><a href="">청소년</a></li>
+                    <li><a href="">초등참고서</a></li>
+                    <li><a href="">중/고등참고서</a></li>
+                    <li><a href="">대학교재</a></li>
+                    <li><a href="">취업/수험서</a></li>
+                    <li><a href="">외국어</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="depth1_menu_li">
+                <a href="" class="depth1_menu">웹소설</a>
+                <div class="allcategory_depth2" style="width: 184px">
+                  <ul>
+                    <li><a href="">소설</a></li>
+                    <li><a href="">시/에세이</a></li>
+                    <li><a href="">수험영어</a></li>
+                    <li><a href="">자기계발</a></li>
+                    <li><a href="">인문</a></li>
+                    <li><a href="">역사/문화</a></li>
+                    <li><a href="">종교</a></li>
+                    <li><a href="">정치/사회</a></li>
+                    <li><a href="">예술/대중문화</a></li>
+                    <li><a href="">과학</a></li>
+                    <li><a href="">기술/공학</a></li>
+                    <li><a href="">컴퓨터/IT</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <a href="javascript:alert('서비스 준비중입니다.')">팬시몰</a>
+              </li>
+            </ul>
+          </div>
+          <ul class="gnb_ul">
+            <li><a href="newbook.html">새로 나온 책</a></li>
+            <li><a href="bestseller.html">베스트셀러</a></li>
+            <li><a href="javascript:void()">국내도서</a></li>
+            <li><a href="javascript:void()">해외도서</a></li>
+            <li><a href="javascript:void()">웹소설</a></li>
+          </ul>
+          <a href="event.html" class="event_gnb red-color">이벤트</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="path">
+      <p class="path_home">홈</p>
+      <p class="no_path_box"><a href="">이벤트</a></p>
+    </section>
+    <section class="eventV_section01">
+      <div class="eventV_inner_section01">
+        <h2>
+          <span class="red-color">HYGGE BOOKS</span>
+          이벤트
+        </h2>
+      </div>
+    </section>
+    <section class="eventV_section02">
+      <div class="eventV_inner_section02">
+        <ul class="tab tab_eventV">
+          <li class="tab_btn eventV_tab_btn" onclick="tabover('eventV', 0)">
+            <a href="javascript:void()">진행중 이벤트</a>
+          </li>
+          <li class="tab_btn eventV_tab_btn" onclick="tabover('eventV', 1)">
+            <a href="javascript:void()">종료된 이벤트</a>
+          </li>
+        </ul>
+
+        <div id="ongoing" class="eventV_tabcontent tabcnt_eventV0">
+          <div class="eventV_title_box">
+            <p class="eventV_title">
+              <span class="eventV_title_txt eventV_left">제목</span>
+              <span class="eventV_title_txt eventV_right">
+                휘게 포인트 1만점 100% 증정
+              </span>
+            </p>
+            <p>
+              <span class="eventV_left">기간</span>
+              <span class="eventV_right">2018.04.01 - 2018.04.30</span>
+            </p>
+          </div>
+          <div class="eventV_img">
+            <img src="asset/img/event_view.jpg" alt="" />
+          </div>
+          <div class="eventV_list_box">
+            <p>
+              <span class="eventV_left">이전글</span>
+              <span class="eventV_right">
+                뮤지컬 맨오브라만차 초대권 증정 이벤트
+              </span>
+            </p>
+            <p>
+              <span class="eventV_left">다음글</span>
+              <span class="eventV_right">세계명작극장展 초대 이벤트</span>
+            </p>
+          </div>
+          <button
+            type="button"
+            class="eventV_go_list_btn"
+            onclick="location.href='event.html'"
+          >
+            목록
+          </button>
+        </div>
+        <div id="exiting" class="eventV_tabcontent tabcnt_eventV1"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer_terms">
+        <div class="footer_terms_box">
+          <ul class="terms_box">
+            <li><a href="javascript:void()">이용약관</a></li>
+            <li><a href="javascript:void()">개인정보취급방침</a></li>
+            <li><a href="javascript:void()">이메일무단수집거부</a></li>
+          </ul>
+          <button class="top_btn">TOP</button>
+        </div>
+      </div>
+      <div class="inner_footer">
+        <img class="footer_logo" src="asset/img/hygge_bottom.png" alt="휘게" />
+        <div class="footer">
+          <ul>
+            <li class="nbg_bold">휘게문고</li>
+            <li>대표 김호준</li>
+          </ul>
+          <ul>
+            <li>충청북도 청주시 상당구 상당로 66 나보나스퀘어 3층</li>
+            <li>전화번호 043-259-2600</li>
+            <li>
+              <a href="mailto:khi1032@gmail.com">이메일 khi1032@gmail.com</a>
+            </li>
+          </ul>
+          <ul>
+            <li>사업자 등록번호 789-81-00247</li>
+            <li>통신판매업 신고번호 제2018-충북청주-1111호</li>
+            <li>
+              <a
+                class="business_information"
+                href="http://www.ftc.go.kr/info/bizinfo/communicationList.jsp"
+              >
+                사업자 정보확인 &#11208;
+              </a>
+            </li>
+          </ul>
+          <p>개인정보 관리 책임자 홍길동</p>
+          <p class="copyright">&copy;HYGGE books All right Reserved.</p>
+        </div>
+        <div class="familysite">
+          <span class="family_item">FAMILY SITE</span>
+          <ul>
+            <li>FAMILY SITE</li>
+            <li>
+              <a href="http://www.navona.co.kr/" target="_blank">
+                나보나 스퀘어
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>

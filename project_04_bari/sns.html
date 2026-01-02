@@ -1,155 +1,287 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="UTF-8">
-  <?PHP
-	define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_04_bari/resources/inc/' );           
-	  require_once ( BASIC_INCLUDE . 'head.html' );
-  ?>   
-  <link rel="stylesheet" href="resources/css/sns.css" />
-  <script>
-	  $(window).on("load", function(){
-		  var nav = $(".navName").val();
-		  $(".gnb ."+nav).addClass("on");
-	  });
-  </script>
-  <title>BARI SNS</title>
- </head>
- <body>
-    <input type="hidden" value="sns" class="navName">
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'header.html' );
-	?>
-	
-	<div id="container_sns">		
-		<div class="sns_title_box">
-			<img class="whata_simbol" src="resources/img/whata_meal_simbol.png" alt="WHAT A MEAL simbol" />
-			<p class="sns_title"><b>BARI</b>'s SNS</p>
-		</div>
-		<ul class="sns_list_box">
-			<li>
-				<a href="">
-					<img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
-					<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-					<div class="dimmed">					
-						<p>
-						<span class="like">85.2천개</span>
-						<span class="comment">2,000개</span>
-						</p>	
-					</div>
-				</a>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-			<li>
-				<img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
-				<p><b>instagram</b> <span>2018-01-21 14:08</span></p>	
-				<div class="dimmed">					
-					<p>VIEW</p>	
-				</div>
-			</li>
-		</ul>	
-		<span class="sns_more_btn">더 읽어들이기</span>
-    </div> <!-- /#container_sns -->
-	
-	<?PHP
-        require_once ( BASIC_INCLUDE . 'footer.html' );
-    ?>
- </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="Generator" content="EditPlus®" />
+    <meta name="Author" content="" />
+    <meta name="Keywords" content="" />
+    <meta name="Description" content="" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="stylesheet" href="resources/css/base.css" />
+    <script
+      type="text/javascript"
+      src="resources/js/jquery-2.2.3.min.js"
+    ></script>
+    <script type="text/javascript" src="resources/js/html5shiv.js"></script>
+    <script type="text/javascript" src="resources/js/html5div.js"></script>
+    <script type="text/javascript" src="resources/js/common.js"></script>
+    <link rel="stylesheet" href="resources/css/sns.css" />
+    <script>
+      $(window).on("load", function () {
+        var nav = $(".navName").val();
+        $(".gnb ." + nav).addClass("on");
+      });
+    </script>
+    <title>BARI SNS</title>
+  </head>
+  <body>
+    <input type="hidden" value="sns" class="navName" />
+    <div id="header">
+      <div class="header">
+        <div id="login">
+          <a href="">LOGIN</a>
+          <span></span>
+          <a href="">JOIN</a>
+        </div>
+        <div class="gnb">
+          <a href="index.html">
+            <img src="resources/img/bari_text_logo_g.png" alt="BARI 로고" />
+          </a>
+          <ul>
+            <li>
+              <a class="brand" href="brand.html">About BARI</a>
+            </li>
+            <li>
+              <a class="menu" href="menu.html">MENU</a>
+            </li>
+            <li>
+              <a class="lunch" href="lunch.html">BOX LUNCH</a>
+            </li>
+            <li>
+              <a class="store" href="store.html">STORE</a>
+            </li>
+            <li>
+              <a class="sns" href="sns.html">SNS</a>
+            </li>
+            <li>
+              <a class="customer" href="customer.html">CUSTOMER</a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/bari_whatameal/"
+                target="_blank"
+              >
+                <img
+                  src="resources/img/instar_icon_g.png"
+                  alt="인스타그램으로 가기"
+                />
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div id="container_sns">
+      <div class="sns_title_box">
+        <img
+          class="whata_simbol"
+          src="resources/img/whata_meal_simbol.png"
+          alt="WHAT A MEAL simbol"
+        />
+        <p class="sns_title">
+          <b>BARI</b>
+          's SNS
+        </p>
+      </div>
+      <ul class="sns_list_box">
+        <li>
+          <a href="">
+            <img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
+            <p>
+              <b>instagram</b>
+              <span>2018-01-21 14:08</span>
+            </p>
+            <div class="dimmed">
+              <p>
+                <span class="like">85.2천개</span>
+                <span class="comment">2,000개</span>
+              </p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex1.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex2.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex3.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+        <li>
+          <img src="resources/img/sns_ex4.jpg" alt="sns 예제사진1" />
+          <p>
+            <b>instagram</b>
+            <span>2018-01-21 14:08</span>
+          </p>
+          <div class="dimmed">
+            <p>VIEW</p>
+          </div>
+        </li>
+      </ul>
+      <span class="sns_more_btn">더 읽어들이기</span>
+    </div>
+    <!-- /#container_sns -->
+
+    <div id="footer">
+      <div class="f_first">
+        <img src="resources/img/bari_text_logo_b.png" alt="BARI 로고" />
+        <p>&copy; BARI ALL right Reserved.</p>
+      </div>
+      <div class="f_mid">
+        <p>서울특별시 용산구 회나무로 56(이태원 2동 공영주차장 맞은편)</p>
+        <p>MON-SUN AM 09:00 - PM 09:00</p>
+        <p>TEL 02-797-7090</p>
+        <p>E-MAIL master@bari.com</p>
+      </div>
+      <div class="f_th">
+        <a href="#">
+          <img src="resources/img/location_icon.gif" alt="바리로 오시는길" />
+        </a>
+        <a href="#">
+          <img src="resources/img/phone_icon.gif" alt="바리 전화번호" />
+        </a>
+        <a href="#">
+          <img
+            src="resources/img/lunch_icon.gif"
+            alt="바리 도시락페이지로 바로가기"
+          />
+        </a>
+      </div>
+    </div>
+    <div id="top">
+      <a href="#header">TOP</a>
+    </div>
+  </body>
 </html>

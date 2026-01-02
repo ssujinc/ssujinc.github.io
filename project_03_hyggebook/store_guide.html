@@ -1,64 +1,170 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <?PHP
-            define ( 'BASIC_INCLUDE' , $_SERVER['DOCUMENT_ROOT'] . '/project_03_hyggebook/inc/' ) ;           
-            require_once ( BASIC_INCLUDE . 'head.html' ) ;
-        ?>  
-        <title>HYGGE_Store Guidance</title>
-    </head>
-    <body>
-        <div id="wrap">
-            <?PHP
-                require_once ( BASIC_INCLUDE . 'header.html' ) ;
-            ?>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"
+    />
+    <meta name="Author" content="" />
+    <meta name="Keywords" content="" />
+    <meta name="description" content="" />
 
-            <div id="snb">
-                <div class="snb">
-                    <p class="snb_tit"><span class="line"></span>매장 안내도<span class="snb_txt">Store Guidance</span></p>
-                    <ul>
-                        <li>
-                            <div class="home">HOME</div>
-                        </li>
-                        <li>
-                            <span class="arrow"></span>
-                            <div class="next_page">
-                                매장안내
-                            </div>
-                        </li>
-                        <li>
-                            <span class="arrow"></span>
-                            <div class="present_page">
-                                매장안내도
-                            </div>
-                        </li>
-                    </ul>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="text/javascript" src="js/jquery-2.2.3.min.js"></script>
+    <script type="text/javascript" src="js/html5shiv.js"></script>
+    <script type="text/javascript" src="js/html5div.js"></script>
+    <script type="text/javascript" src="js/common.js"></script>
+    <title>HYGGE_Store Guidance</title>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="header">
+    <div id="header_menu">
+        <div class="header_menu">
+            <div class="bookmark">
+                <div style="cursor:hand" onclick="bookmark()">
+                    <img src="images/index_/favorit.png" width="12px" alt="즐겨찾기 추가" title="즐겨찾기 추가" />
+                    즐겨찾기 추가
                 </div>
             </div>
-
-            <div id="store_cnt">
-                <div class="store_cnt">
-                    <h2 class="store_tit">- 매장 평면도</h2>
-                    <div class="floor">
-                        <img src="images/store_map.png" alt="매장 평면도" />
-                    </div>
-                    <h2 class="store_tit">- 매장 전경</h2>
-                    <div class="foreground">
-                        <img src="images/store_img_01.jpg" alt="매장 전경1" />
-                        <img src="images/store_img_02.jpg" alt="매장 전경2" />
-                        <img src="images/store_img_03.jpg" alt="매장 전경1" />
-                        <img src="images/store_img_04.jpg" alt="매장 전경2" />
-                        <img src="images/store_img_05.jpg" alt="매장 전경1" />
-                        <img src="images/store_img_06.jpg" alt="매장 전경2" />
-                    </div>
-                </div>
-                <!-- /.store_cnt --> 
-            </div>
-            <!-- /#store_cnt --> 
-
-            <?PHP
-                require_once ( BASIC_INCLUDE . 'footer.html' ) ;
-            ?>
+            <ul>
+                <li>
+                    <a href="login.html" data-ajax="false">로그인</a>
+                </li>
+                <li>
+                    <a href="join_01.html" data-ajax="false">회원가입</a>
+                </li>
+            </ul>
         </div>
-    </body>
+    </div>
+    <!-- /#header_menu -->
+
+    <div id="header_content">
+        <div class="logo" onclick="location.href='index.html'">
+            <img src="images/index_/main_logo.png" alt="휘게문고 로고" />
+        </div>
+    </div>
+    <!-- /#header_content -->  
+</div>
+<!-- /#header -->
+
+<div id="nav">
+    <ul class="gnb">
+        <li>
+            <a href=javascript:void()">매장안내</a>
+            <ul>
+                <li><a href="store_guide.html" data-ajax="false">매장안내도</a></li>
+                <li><a href="directions.html" data-ajax="false">오시는 길</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:void()">이달의 책</a>
+            <ul>
+                <li><a href="hotissue.html" data-ajax="false">핫 이슈</a></li>
+                <li><a href="bestseller.html" data-ajax="false">베스트셀러</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="javascript:void()">이벤트</a>
+            <ul>
+                <li><a href="theme_planning.html" data-ajax="false">테마기획</a></li>
+                <li><a href="cultural_event.html" data-ajax="false">문화행사</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="member_infor.html" data-ajax="false">북스토어</a>
+        </li>
+    </ul>             
+</div>
+<!-- /#nav -->
+
+      <div id="snb">
+        <div class="snb">
+          <p class="snb_tit">
+            <span class="line"></span>
+            매장 안내도
+            <span class="snb_txt">Store Guidance</span>
+          </p>
+          <ul>
+            <li>
+              <div class="home">HOME</div>
+            </li>
+            <li>
+              <span class="arrow"></span>
+              <div class="next_page">매장안내</div>
+            </li>
+            <li>
+              <span class="arrow"></span>
+              <div class="present_page">매장안내도</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="store_cnt">
+        <div class="store_cnt">
+          <h2 class="store_tit">- 매장 평면도</h2>
+          <div class="floor">
+            <img src="images/store_map.png" alt="매장 평면도" />
+          </div>
+          <h2 class="store_tit">- 매장 전경</h2>
+          <div class="foreground">
+            <img src="images/store_img_01.jpg" alt="매장 전경1" />
+            <img src="images/store_img_02.jpg" alt="매장 전경2" />
+            <img src="images/store_img_03.jpg" alt="매장 전경1" />
+            <img src="images/store_img_04.jpg" alt="매장 전경2" />
+            <img src="images/store_img_05.jpg" alt="매장 전경1" />
+            <img src="images/store_img_06.jpg" alt="매장 전경2" />
+          </div>
+        </div>
+        <!-- /.store_cnt -->
+      </div>
+      <!-- /#store_cnt -->
+
+      <div id="footer">
+        <div class="footer">
+          <div class="foot_logo">
+            <img src="images/index_/bottom_logo.png" alt="휘게로고" />
+          </div>
+          <div class="footer_mid">
+            <ul class="ft_fr">
+              <li>
+                <div>이용약관</div>
+              </li>
+              <li>
+                <div>개인정보취급방침</div>
+              </li>
+              <li>
+                <div>이메일주소무단수집거부</div>
+              </li>
+            </ul>
+            <div class="ft_sc">
+              <h4>휘게문고</h4>
+              <ul>
+                <li>대표 김호준</li>
+                <li>충청북도 청주시 상당구 상당로 66 나보나스퀘어 3층</li>
+                <li class="cl">전화번호 043-259-2600</li>
+                <li>이메일 khi1032@gmail.com</li>
+                <li>
+                  사업자번호 789-81-00247
+                  <div>
+                    사업자정보확인
+                    <img src="images/index_/more.png" alt="사업자 정보 확인" />
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <p>&copy;HYGGE books All right Reserved.</p>
+          </div>
+          <div class="family_site">
+            FAMILY SITE
+            <img src="images/index_/familysite.png" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>
