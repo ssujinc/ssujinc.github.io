@@ -334,237 +334,6 @@ body {
       -webkit-transform: translateZ(0);
     }
   }
-
-  /* =========================
-   TABLET / MOBILE
-========================= */
-  @media (max-width: 767px) {
-    display: grid;
-
-    grid-template-columns: 1fr;
-    grid-template-rows: 76px minmax(0, 1fr) 110px;
-
-    min-height: 100svh;
-    padding: 0 32px;
-
-    &__header {
-      grid-column: 1;
-      grid-row: 1;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      width: 100%;
-      height: 76px;
-    }
-
-    &__brand {
-      display: flex;
-      align-items: center;
-
-      strong {
-        gap: 8px;
-        font-size: 20px;
-        line-height: 1;
-      }
-
-      > span {
-        display: none;
-      }
-    }
-
-    &__brand-dot {
-      width: 7px;
-      height: 7px;
-    }
-
-    &__nav {
-      display: none;
-    }
-
-    &__menu {
-      display: block;
-
-      margin-left: auto;
-      padding: 0;
-
-      border: 0;
-      background: none;
-
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    /* MAIN */
-    &__content {
-      grid-column: 1;
-      grid-row: 2;
-
-      align-self: center;
-
-      width: 100%;
-      padding: 0;
-
-      transform: translateY(-4vh);
-    }
-
-    &__eyebrow {
-      margin-bottom: 22px;
-
-      font-size: 12px;
-      line-height: 1.4;
-      letter-spacing: 0.14em;
-    }
-
-    &__title {
-      max-width: 680px;
-
-      font-size: clamp(54px, 8.8vw, 76px);
-      line-height: 1.02;
-      letter-spacing: -0.055em;
-    }
-
-    &__description {
-      max-width: 600px;
-
-      margin-top: 30px;
-
-      font-size: 15px;
-      line-height: 1.7;
-
-      br {
-        display: none;
-      }
-    }
-
-    &__experience {
-      grid-column: 1;
-      grid-row: 2;
-
-      align-self: end;
-      justify-self: start;
-
-      margin: 0 0 58px;
-      padding-left: 18px;
-
-      font-size: 10px;
-      line-height: 1.5;
-      letter-spacing: 0.12em;
-
-      transform: none;
-
-      &::before {
-        height: 42px;
-      }
-    }
-
-    /* BOTTOM */
-    &__work {
-      grid-column: 1;
-      grid-row: 3;
-
-      align-self: center;
-
-      width: 200px;
-
-      margin: 0;
-      padding-bottom: 12px;
-
-      font-size: 12px;
-    }
-
-    &__scroll {
-      grid-column: 1;
-      grid-row: 3;
-
-      justify-self: end;
-      align-self: center;
-
-      position: static;
-
-      gap: 10px;
-      margin: 0;
-
-      font-size: 9px;
-      letter-spacing: 0.16em;
-    }
-
-    &__scroll-line {
-      height: 42px;
-
-      i {
-        height: 14px;
-      }
-    }
-  }
-
-  /* 작은 모바일 대응 */
-  @media (max-width: 390px) {
-    padding-inline: 20px;
-
-    grid-template-rows: 70px minmax(0, 1fr) 96px;
-
-    &__header {
-      height: 70px;
-    }
-
-    &__brand {
-      strong {
-        font-size: 17px;
-      }
-    }
-
-    &__menu {
-      font-size: 11px;
-    }
-
-    &__content {
-      transform: translateY(-3vh);
-    }
-
-    &__eyebrow {
-      margin-bottom: 18px;
-
-      font-size: 10px;
-    }
-
-    &__title {
-      font-size: clamp(42px, 12vw, 50px);
-      line-height: 1.02;
-    }
-
-    &__description {
-      margin-top: 26px;
-
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    &__experience {
-      margin-bottom: 46px;
-      padding-left: 16px;
-
-      font-size: 9px;
-    }
-
-    &__work {
-      width: 160px;
-
-      font-size: 11px;
-    }
-
-    &__scroll {
-      font-size: 8px;
-    }
-
-    &__scroll-line {
-      height: 36px;
-    }
-  }
 }
 
 .work {
@@ -628,60 +397,6 @@ body {
 
   &__list {
     border-top: 1px solid rgba(255, 255, 255, 0.16);
-  }
-  @media (max-width: 767px) {
-    .work {
-      padding: 100px 24px;
-
-      &__heading {
-        margin-bottom: 64px;
-      }
-
-      &__eyebrow {
-        font-size: 11px;
-
-        i {
-          width: 30px;
-        }
-      }
-
-      &__title {
-        max-width: 520px;
-
-        font-size: clamp(38px, 9vw, 54px);
-      }
-    }
-
-    .work-item {
-      grid-template-columns: 1fr;
-      gap: 22px;
-
-      min-height: auto;
-
-      padding: 36px 0;
-
-      &:hover {
-        padding-inline: 0;
-      }
-
-      &__number {
-        font-size: 14px;
-      }
-
-      &__title {
-        h3 {
-          font-size: 32px;
-        }
-      }
-
-      &__description {
-        padding-left: 18px;
-
-        &::before {
-          height: 32px;
-        }
-      }
-    }
   }
 }
 
@@ -939,6 +654,426 @@ body {
     &::after {
       opacity: 1;
       transform: scaleX(1.05);
+    }
+  }
+}
+
+/* =========================
+   TABLET / MOBILE
+========================= */
+@media (max-width: 1100px) and (min-width: 768px) {
+  .work {
+    padding: 120px 40px;
+
+    &__heading {
+      margin-bottom: 80px;
+    }
+
+    &__title {
+      font-size: clamp(44px, 5vw, 60px);
+    }
+  }
+
+  .work-item {
+    grid-template-columns:
+      70px
+      minmax(220px, 0.9fr)
+      minmax(0, 1.2fr);
+
+    gap: 30px;
+
+    min-height: auto;
+    padding: 34px 0;
+
+    &__description {
+      display: none;
+    }
+
+    &__title {
+      h3 {
+        font-size: clamp(26px, 3vw, 34px);
+      }
+    }
+
+    &__info {
+      min-width: 0;
+    }
+
+    &:hover {
+      padding-inline: 12px;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 76px minmax(0, 1fr) 110px;
+
+    min-height: 100svh;
+    padding: 0 32px;
+
+    &__header {
+      grid-column: 1;
+      grid-row: 1;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      width: 100%;
+      height: 76px;
+    }
+
+    &__brand {
+      display: flex;
+      align-items: center;
+
+      strong {
+        gap: 8px;
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      > span {
+        display: none;
+      }
+    }
+
+    &__brand-dot {
+      width: 7px;
+      height: 7px;
+    }
+
+    &__nav {
+      display: none;
+    }
+
+    &__menu {
+      display: block;
+      margin-left: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    &__content {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: center;
+
+      width: 100%;
+      padding: 0;
+
+      transform: translateY(-4vh);
+    }
+
+    &__eyebrow {
+      margin-bottom: 22px;
+
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.14em;
+    }
+
+    &__title {
+      max-width: 680px;
+
+      font-size: clamp(54px, 8.8vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    &__description {
+      max-width: 600px;
+      margin-top: 30px;
+
+      font-size: 15px;
+      line-height: 1.7;
+
+      br {
+        display: none;
+      }
+    }
+
+    &__experience {
+      grid-column: 1;
+      grid-row: 2;
+
+      align-self: end;
+      justify-self: start;
+
+      margin: 0 0 58px;
+      padding-left: 18px;
+
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: 0.12em;
+
+      transform: none;
+
+      &::before {
+        height: 42px;
+      }
+    }
+
+    &__work {
+      grid-column: 1;
+      grid-row: 3;
+      align-self: center;
+
+      width: 200px;
+      margin: 0;
+      padding-bottom: 12px;
+
+      font-size: 12px;
+    }
+
+    &__scroll {
+      grid-column: 1;
+      grid-row: 3;
+
+      justify-self: end;
+      align-self: center;
+
+      position: static;
+
+      gap: 10px;
+      margin: 0;
+
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+
+    &__scroll-line {
+      height: 42px;
+
+      i {
+        height: 14px;
+      }
+    }
+  }
+
+  .work {
+    min-height: auto;
+
+    padding: 110px 32px 100px;
+
+    &__heading {
+      margin-bottom: 64px;
+    }
+
+    &__eyebrow {
+      gap: 12px;
+
+      margin-bottom: 22px;
+
+      font-size: 11px;
+
+      i {
+        width: 30px;
+      }
+    }
+
+    &__title {
+      max-width: 600px;
+
+      font-size: clamp(40px, 8vw, 54px);
+      line-height: 1.08;
+    }
+  }
+
+  .work-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+
+    min-height: auto;
+    padding: 40px 0;
+
+    &__number {
+      margin-bottom: 24px;
+
+      font-size: 14px;
+    }
+
+    &__title {
+      margin-bottom: 28px;
+
+      span {
+        margin-bottom: 8px;
+
+        font-size: 10px;
+      }
+
+      h3 {
+        font-size: clamp(30px, 7vw, 40px);
+        white-space: normal;
+      }
+    }
+
+    &__info {
+      margin-bottom: 26px;
+
+      strong {
+        font-size: 11px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+
+      span {
+        font-size: 11px;
+      }
+    }
+
+    &__description {
+      padding-left: 18px;
+
+      font-size: 13px;
+
+      &::before {
+        height: 100%;
+      }
+    }
+
+    &:hover {
+      padding-inline: 0;
+
+      .work-item__title h3 {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+@media (max-width: 390px) {
+  .hero {
+    padding-inline: 20px;
+    grid-template-rows: 70px minmax(0, 1fr) 96px;
+
+    &__header {
+      height: 70px;
+    }
+
+    &__brand {
+      strong {
+        font-size: 17px;
+      }
+    }
+
+    &__menu {
+      font-size: 11px;
+    }
+
+    &__content {
+      transform: translateY(-3vh);
+    }
+
+    &__eyebrow {
+      margin-bottom: 18px;
+      font-size: 10px;
+    }
+
+    &__title {
+      font-size: clamp(42px, 12vw, 50px);
+      line-height: 1.02;
+    }
+
+    &__description {
+      margin-top: 26px;
+
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    &__experience {
+      margin-bottom: 46px;
+      padding-left: 16px;
+
+      font-size: 9px;
+    }
+
+    &__work {
+      width: 160px;
+      font-size: 11px;
+    }
+
+    &__scroll {
+      font-size: 8px;
+    }
+
+    &__scroll-line {
+      height: 36px;
+    }
+  }
+  .work {
+    padding: 90px 20px 80px;
+
+    &__heading {
+      margin-bottom: 54px;
+    }
+
+    &__eyebrow {
+      margin-bottom: 18px;
+
+      font-size: 10px;
+    }
+
+    &__title {
+      font-size: clamp(34px, 10vw, 42px);
+      line-height: 1.08;
+    }
+  }
+
+  .work-item {
+    padding: 34px 0;
+
+    &__number {
+      margin-bottom: 20px;
+
+      font-size: 13px;
+    }
+
+    &__title {
+      margin-bottom: 24px;
+
+      span {
+        font-size: 9px;
+      }
+
+      h3 {
+        font-size: 28px;
+      }
+    }
+
+    &__info {
+      margin-bottom: 22px;
+
+      strong {
+        font-size: 10px;
+        letter-spacing: 0.05em;
+      }
+
+      p,
+      span {
+        font-size: 11px;
+      }
+    }
+
+    &__description {
+      padding-left: 16px;
+
+      font-size: 11px;
+      line-height: 1.65;
     }
   }
 }
