@@ -1,5 +1,5 @@
 <!doctype html>
-<htm lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,29 +15,29 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ssujinc.github.io/" />
 
-    <link rel="shortcut icon" href="./asset/images/favicon.png" />
-    <link rel="stylesheet" href="./asset/scss/style.css" />
-    <script type="text/javascript" src="./asset/js/index.js" defer></script>
     <link
       rel="stylesheet"
       crossorigin
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
     />
+    <link rel="stylesheet" href="./asset/scss/style.css" />
+    <link rel="shortcut icon" href="./asset/images/favicon.png" />
+
+    <script src="./asset/js/index.js" defer></script>
 
     <title>최수진 | Web Publisher Portfolio</title>
   </head>
   <body>
     <header class="header">
-      <div class="header__brand">
+      <a href="#top" class="header__brand">
         <strong>
           <i class="header__brand-dot" aria-hidden="true"></i>
           CHOI SUJIN
         </strong>
-
         <span>WEB PUBLISHER</span>
-      </div>
+      </a>
 
-      <nav class="header__nav">
+      <nav class="header__nav" aria-label="주요 메뉴">
         <a href="#work">WORK</a>
         <a href="#about">ABOUT</a>
         <a href="#experience">EXPERIENCE</a>
@@ -56,8 +56,8 @@
       </button>
     </header>
 
-    <div class="mobile-menu">
-      <nav class="mobile-menu__nav">
+    <div class="mobile-menu" aria-hidden="true">
+      <nav class="mobile-menu__nav" aria-label="모바일 메뉴">
         <a href="#work">WORK</a>
         <a href="#about">ABOUT</a>
         <a href="#experience">EXPERIENCE</a>
@@ -65,9 +65,9 @@
       </nav>
     </div>
 
-    <section class="hero">
-      <div class="hero__glow hero__glow--right"></div>
-      <div class="hero__glow hero__glow--left"></div>
+    <section id="top" class="hero">
+      <div class="hero__glow hero__glow--right" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--left" aria-hidden="true"></div>
 
       <div class="hero__content">
         <p class="hero__eyebrow">WEB PUBLISHER · UI DEVELOPMENT</p>
@@ -353,7 +353,7 @@
                   <path d="M8 14H13" />
                 </svg>
               </span>
-              <div>
+              <div class="about-skill__content">
                 <span class="about-skill__label">STANDARD</span>
                 <p>
                   웹표준 · 웹접근성 · Semantic Markup · 반응형 UI · Cross
@@ -370,7 +370,7 @@
                   <path d="M14 5L10 19" />
                 </svg>
               </span>
-              <div>
+              <div class="about-skill__content">
                 <span class="about-skill__label">DEVELOPMENT</span>
                 <p>HTML · CSS · SCSS · JavaScript · jQuery</p>
               </div>
@@ -384,7 +384,7 @@
                   <path d="M12 12V20" />
                 </svg>
               </span>
-              <div>
+              <div class="about-skill__content">
                 <span class="about-skill__label">TOOLS</span>
                 <p>Git · GitHub · Figma · Zeplin · Postman</p>
               </div>
@@ -548,4 +548,4 @@
       </div>
     </section>
   </body>
-</htm>
+</html>

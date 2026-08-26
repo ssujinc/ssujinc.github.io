@@ -18,16 +18,15 @@ if (canHover) {
     mouseY = e.clientY;
   });
 
-  function animateMouseGlow() {
+  const animateMouseGlow = () => {
     currentX += (mouseX - currentX) * 0.18;
     currentY += (mouseY - currentY) * 0.18;
 
     document.body.style.setProperty("--mouse-x", `${currentX}px`);
-
     document.body.style.setProperty("--mouse-y", `${currentY}px`);
 
     requestAnimationFrame(animateMouseGlow);
-  }
+  };
 
   animateMouseGlow();
 }
@@ -62,8 +61,15 @@ anchorLinks.forEach((link) => {
 
     e.preventDefault();
 
+    const header = document.querySelector(".header");
+    const headerHeight = header?.offsetHeight ?? 0;
+
     const startY = window.scrollY;
-    const targetY = target.getBoundingClientRect().top + window.scrollY;
+
+    const targetY =
+      targetId === "#top"
+        ? 0
+        : target.getBoundingClientRect().top + window.scrollY - headerHeight;
 
     const distance = targetY - startY;
     const duration = 900;
@@ -73,7 +79,6 @@ anchorLinks.forEach((link) => {
 
     const scroll = (currentTime) => {
       const elapsed = currentTime - startTime;
-
       const progress = Math.min(elapsed / duration, 1);
 
       window.scrollTo(0, startY + distance * easeOutCubic(progress));
@@ -86,6 +91,7 @@ anchorLinks.forEach((link) => {
     requestAnimationFrame(scroll);
   });
 });
+
 /* =========================
    ACTIVE HEADER NAV
 ========================= */
@@ -94,7 +100,9 @@ const sections = document.querySelectorAll(
   "#work, #about, #experience, #contact",
 );
 
-const navLinks = document.querySelectorAll(".header__nav a");
+const navLinks = document.querySelectorAll(
+  ".header__nav a, .mobile-menu__nav a",
+);
 
 const updateActiveNav = () => {
   const scrollPosition = window.scrollY + window.innerHeight * 0.35;
@@ -136,6 +144,7 @@ if (menuButton && mobileMenu) {
 
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "메뉴 열기");
+    mobileMenu.setAttribute("aria-hidden", "true");
 
     document.body.classList.remove("menu-open");
   };
@@ -146,6 +155,7 @@ if (menuButton && mobileMenu) {
 
     menuButton.setAttribute("aria-expanded", "true");
     menuButton.setAttribute("aria-label", "메뉴 닫기");
+    mobileMenu.setAttribute("aria-hidden", "false");
 
     document.body.classList.add("menu-open");
   };
@@ -161,8 +171,18 @@ if (menuButton && mobileMenu) {
   });
 
   mobileMenuLinks.forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuButton.classList.contains("is-open")) {
       closeMenu();
-    });
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 767 && menuButton.classList.contains("is-open")) {
+      closeMenu();
+    }
   });
 }
