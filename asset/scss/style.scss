@@ -828,6 +828,127 @@ body {
   }
 }
 
+.about {
+  position: relative;
+  padding: clamp(150px, 11vw, 190px) clamp(24px, 4vw, 64px);
+
+  color: var.$text;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+    gap: clamp(80px, 9vw, 150px);
+
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin: 0 0 34px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+
+    color: rgba(255, 255, 255, 0.58);
+
+    span {
+      color: var.$point;
+    }
+
+    i {
+      width: 42px;
+      height: 1px;
+      background: rgba(185, 140, 255, 0.7);
+    }
+  }
+
+  &__title {
+    margin: 0;
+
+    font-size: clamp(48px, 4.2vw, 68px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+
+    span {
+      color: var.$point;
+    }
+  }
+
+  &__content {
+    align-self: center;
+  }
+
+  &__description {
+    max-width: 560px;
+
+    p {
+      margin: 0;
+
+      font-size: 17px;
+      line-height: 1.85;
+
+      color: rgba(255, 255, 255, 0.68);
+
+      & + p {
+        margin-top: 24px;
+      }
+    }
+  }
+
+  &__skills {
+    margin-top: 46px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+.about-skill {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 20px;
+
+  padding: 24px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+
+  &__number {
+    padding-top: 2px;
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+
+    color: var.$point;
+  }
+
+  &__label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+
+    color: rgba(255, 255, 255, 0.46);
+  }
+
+  p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
 /* =========================
    TYPOGRAPHY INTERACTION
 ========================= */
@@ -1296,6 +1417,82 @@ body {
       }
     }
   }
+
+  .about {
+    padding: 110px 32px 100px;
+
+    &__inner {
+      display: block;
+    }
+
+    &__eyebrow {
+      gap: 12px;
+
+      margin-bottom: 22px;
+
+      font-size: 11px;
+
+      i {
+        width: 30px;
+      }
+    }
+
+    &__title {
+      max-width: 600px;
+
+      font-size: clamp(40px, 8vw, 54px);
+      line-height: 1.1;
+    }
+
+    &__description {
+      max-width: 560px;
+
+      margin-top: 58px;
+
+      p {
+        font-size: 14px;
+        line-height: 1.75;
+
+        & + p {
+          margin-top: 24px;
+        }
+      }
+    }
+
+    &__skills {
+      grid-template-columns: 1fr;
+
+      margin-top: 70px;
+    }
+  }
+
+  .about-skill {
+    min-height: auto;
+    padding: 28px 0;
+
+    &:not(:last-child) {
+      border-right: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    > span {
+      margin-bottom: 18px;
+
+      font-size: 9px;
+    }
+
+    strong {
+      font-size: 15px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+
+    &::before {
+      display: none;
+    }
+  }
 }
 
 @media (max-width: 390px) {
@@ -1437,6 +1634,45 @@ body {
     }
 
     &__desc {
+      font-size: 11px;
+    }
+  }
+
+  .about {
+    padding: 90px 20px 80px;
+
+    &__eyebrow {
+      margin-bottom: 18px;
+
+      font-size: 10px;
+    }
+
+    &__title {
+      font-size: clamp(34px, 10vw, 42px);
+      line-height: 1.1;
+    }
+
+    &__description {
+      margin-top: 46px;
+
+      p {
+        font-size: 13px;
+      }
+    }
+
+    &__skills {
+      margin-top: 58px;
+    }
+  }
+
+  .about-skill {
+    padding: 24px 0;
+
+    strong {
+      font-size: 14px;
+    }
+
+    p {
       font-size: 11px;
     }
   }
